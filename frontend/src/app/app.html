@@ -1,0 +1,109 @@
+<div class="main-structure" *ngIf="esAdmin()">
+  
+  <div class="sidebar no-print">
+    <div class="logo">
+      <i class="fa-solid fa-building-shield"></i> INDULTO SYS
+    </div>
+
+    <div class="menu">
+      <a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+        <i class="fa-solid fa-gauge"></i> Dashboard
+      </a>
+      <a routerLink="/reos" routerLinkActive="active">
+        <i class="fa-solid fa-user-shield"></i> Gestión Reos
+      </a>
+      <a routerLink="/visitas" routerLinkActive="active">
+        <i class="fa-solid fa-handshake"></i> Control Visitas
+      </a>
+      <a routerLink="/indultos" routerLinkActive="active">
+        <i class="fa-solid fa-scale-balanced"></i> Trámite Indultos
+      </a>
+      <a routerLink="/conducta" routerLinkActive="active">
+        <i class="fa-solid fa-gavel"></i> Incidentes y Conducta
+      </a>
+      <a routerLink="/medica" routerLinkActive="active">
+        <i class="fa-solid fa-heart-pulse"></i> Área Médica
+      </a>
+      <a routerLink="/talleres" routerLinkActive="active">
+        <i class="fa-solid fa-graduation-cap"></i> Talleres y Educación
+      </a>
+      <a routerLink="/usuarios/nuevo" routerLinkActive="active">
+        <i class="fa-solid fa-user-gear"></i> Administrar Personal
+      </a>
+      <a routerLink="/reportes" routerLinkActive="active">
+        <i class="fa-solid fa-file-invoice"></i> Reportes
+      </a>
+    </div>
+
+    <div class="sidebar-footer">
+      <button (click)="cerrarSesion()" class="btn-logout">
+        <i class="fa-solid fa-right-from-bracket"></i> Salir del Sistema
+      </button>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="topbar-container-separator no-print">
+      <div class="topbar">
+        <div class="search">
+          <i class="fa-solid fa-magnifying-glass search-icon-embed"></i>
+          <input type="text" placeholder="Buscar registros en el sistema...">
+        </div>
+        <div class="user">
+          <i class="fa-solid fa-user-gear"></i> {{ obtenerUsuarioActivo() | titlecase }} (Administrador)
+        </div>
+      </div>
+      <div class="horizontal-line-divider"></div>
+    </div>
+
+    <div class="view-container">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+
+</div>
+
+<div class="main-structure" *ngIf="esInstructor() && !esAdmin()">
+  
+  <div class="sidebar no-print" style="background: #111827;"> <div class="logo" style="color: #38bdf8;">
+      <i class="fa-solid fa-graduation-cap"></i> INDULTO TALLERES
+    </div>
+
+    <div class="menu">
+      <a routerLink="/instructor/dashboard-instructor" routerLinkActive="active">
+        <i class="fa-solid fa-chalkboard-user"></i> Panel de Evaluación
+      </a>
+    </div>
+
+    <div class="sidebar-footer">
+      <button (click)="cerrarSesion()" class="btn-logout" style="background: #ef444422;">
+        <i class="fa-solid fa-right-from-bracket"></i> Salir del Módulo
+      </button>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="topbar-container-separator no-print">
+      <div class="topbar">
+        <div class="search">
+          <span style="color: #9ca3af; font-size: 0.9rem; font-weight: 500;">
+            Centro de Readaptación - Módulo Instructor Técnico
+          </span>
+        </div>
+        <div class="user" style="color: #38bdf8; background: #38bdf815; padding: 6px 12px; border-radius: 6px;">
+          <i class="fa-solid fa-user-tie"></i> Instructor: {{ obtenerUsuarioActivo() | titlecase }}
+        </div>
+      </div>
+      <div class="horizontal-line-divider"></div>
+    </div>
+
+    <div class="view-container">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+
+</div>
+
+<div *ngIf="!esAdmin() && !esInstructor()">
+  <router-outlet></router-outlet>
+</div>

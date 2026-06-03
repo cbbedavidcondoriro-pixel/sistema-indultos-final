@@ -1,0 +1,137 @@
+<div id="ai-chat-container" class="ai-chat-minimized">
+    <div id="ai-chat-header" onclick="toggleChat()">
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <i class="fa-solid fa-brain" style="color: #06b6d4;"></i>
+            <span style="font-weight: 600; font-size: 14px; color: #ffffff;">Asistente Operativo IA</span>
+        </div>
+        <i id="ai-toggle-icon" class="fa-solid fa-chevron-up" style="color: #94a3b8;"></i>
+    </div>
+    
+    <div id="ai-chat-body" style="display: none;">
+        <div id="ai-chat-messages">
+            <div class="ai-message system">
+                Hola Operador. Tengo acceso total al sistema. Puedes pedirme reportes o registrar visitas/cambios desde cualquier sección de la pantalla.
+            </div>
+        </div>
+        <div id="ai-chat-input-area">
+            <input type="text" id="ai-user-input" placeholder="Pregunta algo o ejecuta una orden..." onkeypress="handleChatKey(event)">
+            <button onclick="sendChatMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+</div>
+
+<style>
+#ai-chat-container {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 350px;
+    background-color: #111827;
+    border: 1px solid rgba(6, 182, 212, 0.4);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(6, 182, 212, 0.15);
+    border-radius: 12px;
+    z-index: 9999; /* Asegura que esté por encima de tablas y formularios */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: sans-serif;
+}
+.ai-chat-minimized { height: 48px !important; }
+#ai-chat-header {
+    padding: 14px 18px;
+    background-color: #1f2937;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+#ai-chat-body { height: 380px; display: flex; flex-direction: column; background-color: #0b0f19; }
+#ai-chat-messages { flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.ai-message { padding: 10px 12px; border-radius: 8px; font-size: 12.5px; line-height: 1.4; max-width: 85%; word-wrap: break-word; }
+.ai-message.system { background-color: #111827; color: #9ca3af; align-self: flex-start; border: 1px solid #1f2937; }
+.ai-message.user { background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%); color: #ffffff; align-self: flex-end; }
+.ai-message.response { background-color: rgba(6, 182, 212, 0.05); color: #e5e7eb; align-self: flex-start; border-left: 3px solid #06b6d4; }
+#ai-chat-input-area { padding: 12px; display: flex; gap: 8px; border-top: 1px solid #1f2937; background-color: #111827; }
+#ai-chat-input-area input { flex: 1; padding: 10px 14px; background-color: #0b0f19; color: #ffffff; border: 1px solid #1f2937; border-radius: 6px; outline: none; font-size: 12.5px; }
+#ai-chat-input-area button { padding: 10px 14px; background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%); color: #ffffff; border: none; border-radius: 6px; cursor: pointer; }
+</style>
+
+<script>
+// Persistencia en SessionStorage para recordar si el chat estaba abierto o cerrado
+document.addEventListener("DOMContentLoaded", function() {
+    const chatState = sessionStorage.getItem("chat_open");
+    if (chatState === "true") {
+        toggleChat(true);
+    }
+    // Cargar historial si existía
+    const historial = sessionStorage.getItem("chat_history");
+    if (historial) {
+        document.getElementById('ai-chat-messages').innerHTML = historial;
+    }
+});
+
+function toggleChat(forzarAbierto = false) {
+    const container = document.getElementById('ai-chat-container');
+    const body = document.getElementById('ai-chat-body');
+    const icon = document.getElementById('ai-toggle-icon');
+    
+    if (container.classList.contains('ai-chat-minimized') || forzarAbierto) {
+        container.classList.remove('ai-chat-minimized');
+        body.style.display = 'flex';
+        icon.className = 'fa-solid fa-chevron-down';
+        sessionStorage.setItem("chat_open", "true");
+    } else {
+        container.classList.add('ai-chat-minimized');
+        body.style.display = 'none';
+        icon.className = 'fa-solid fa-chevron-up';
+        sessionStorage.setItem("chat_open", "false");
+    }
+}
+
+function handleChatKey(event) {
+    if (event.key === 'Enter') sendChatMessage();
+}
+
+function sendChatMessage() {
+    const input = document.getElementById('ai-user-input');
+    const text = input.value.trim();
+    if (!text) return;
+
+    const msgContainer = document.getElementById('ai-chat-messages');
+
+    const uDiv = document.createElement('div');
+    uDiv.className = 'ai-message user';
+    uDiv.innerText = text;
+    msgContainer.appendChild(uDiv);
+    input.value = '';
+    msgContainer.scrollTop = msgContainer.scrollHeight;
+
+    const tDiv = document.createElement('div');
+    tDiv.className = 'ai-message system';
+    tDiv.id = 'ai-thinking';
+    tDiv.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Accediendo al núcleo local...';
+    msgContainer.appendChild(tDiv);
+    msgContainer.scrollTop = msgContainer.scrollHeight;
+
+    fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text })
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById('ai-thinking').remove();
+        const aiDiv = document.createElement('div');
+        aiDiv.className = 'ai-message response';
+        aiDiv.innerHTML = data.response ? data.response.replace(/\n/g, '<br>') : 'Error en consulta.';
+        msgContainer.appendChild(aiDiv);
+        msgContainer.scrollTop = msgContainer.scrollHeight;
+        
+        // Guardar historial para que no se borre al cambiar de pestaña
+        sessionStorage.setItem("chat_history", msgContainer.innerHTML);
+    })
+    .catch(() => {
+        document.getElementById('ai-thinking').remove();
+    });
+}
+</script>

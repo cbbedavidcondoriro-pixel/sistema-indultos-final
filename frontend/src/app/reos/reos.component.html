@@ -1,0 +1,198 @@
+<div class="workspace-wrapper">
+    
+    <header class="content-header" style="margin-bottom: 24px;">
+        <div class="header-title">
+            <h1 style="font-size: 1.8rem; margin: 0; color: #fff;">
+                <i class="fa-solid fa-users-gear" style="color: #38bdf8;"></i> Control de Internos Penitenciarios
+            </h1>
+            <p style="color: #64748b; font-size: 0.95rem; margin: 4px 0 0 0;">
+                Registro centralizado, control de condenas, ubicación y estados procesales del penal.
+            </p>
+        </div>
+    </header>
+
+    <div class="content-card" style="background: #151d30; border: 1px solid #243253; padding: 24px; border-radius: 12px; margin-bottom: 30px;">
+        <h2 style="color: #38bdf8; font-size: 1.2rem; margin-top: 0; margin-bottom: 20px;">
+            <i class="fa-solid fa-folder-plus"></i> 
+            {{ reoForm.id ? 'Modificar Registro del Interno #' + reoForm.id : 'Capturar Nuevo Expediente Judicial' }}
+        </h2>
+        
+        <div style="display: flex; gap: 30px; align-items: flex-start;">
+            
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+                <label style="color: #94a3b8; font-size: 0.85rem; font-weight: bold; text-align: center;">Perfil Judicial</label>
+                <div (click)="fileInput.click()" style="width: 140px; height: 165px; background: #0f172a; border: 2px dashed #38bdf8; border-radius: 10px; cursor: pointer; display: flex; justify-content: center; align-items: center; overflow: hidden; position: relative;" title="Haga clic para cambiar o subir una foto">
+                    <img [src]="vistaPreviaFoto ? vistaPreviaFoto : 'http://localhost:5000/static/uploads/reos/default_reo.png'" 
+                         (error)="$any($event.target).src='http://localhost:5000/static/uploads/reos/default_reo.png'"
+                         style="width: 100%; height: 100%; object-fit: cover;">
+                    <div style="position: absolute; bottom: 0; background: rgba(15, 23, 42, 0.8); width: 100%; text-align: center; color: #38bdf8; font-size: 0.75rem; padding: 4px 0;">
+                        <i class="fa-solid fa-camera"></i> Cambiar Foto
+                    </div>
+                </div>
+                <input #fileInput type="file" (change)="onFileSelected($event)" accept="image/*" style="display: none;">
+            </div>
+
+            <form (ngSubmit)="guardar()" #f="ngForm" style="flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+                
+                <input type="hidden" name="id" [(ngModel)]="reoForm.id">
+
+                <div style="display: flex; flex-direction: column; gap: 6px;">
+                    <label style="color: #94a3b8; font-size: 0.85rem; font-weight: bold;">Nombre Completo</label>
+                    <input type="text" name="nombre" [(ngModel)]="reoForm.nombre" required placeholder="Nombres del interno" style="background: #0f172a; border: 1px solid #243253; padding: 10px; color: #fff; border-radius: 8px; outline: none;">
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 6px;">
+                    <label style="color: #94a3b8; font-size: 0.85rem; font-weight: bold;">Apellidos</label>
+                    <input type="text" name="apellido" [(ngModel)]="reoForm.apellido" required placeholder="Apellidos del interno" style="background: #0f172a; border: 1px solid #243253; padding: 10px; color: #fff; border-radius: 8px; outline: none;">
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 6px;">
+                    <label style="color: #ff9800; font-size: 0.85rem; font-weight: bold;"><i class="fa-solid fa-mask"></i> Alias / Apodo</label>
+                    <input type="text" name="alias" [(ngModel)]="reoForm.alias" placeholder="Ej: 'El Chino'" style="background: #0f172a; border: 1px solid #243253; padding: 10px; color: #ff9800; border-radius: 8px; outline: none; font-weight: bold;">
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 6px;">
+                    <label style="color: #94a3b8; font-size: 0.85rem; font-weight: bold;">Cédula de Identidad (CI)</label>
+                    <input type="text" name="ci" [(ngModel)]="reoForm.ci" required placeholder="Cédula única" style="background: #0f172a; border: 1px solid #243253; padding: 10px; color: #fff; border-radius: 8px; outline: none;">
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 6px;">
+                    <label style="color: #94a3b8; font-size: 0.85rem; font-weight: bold;">Delito Imputado</label>
+                    <input type="text" name="delito" [(ngModel)]="reoForm.delito" required placeholder="Crimen o causa penal" style="background: #0f172a; border: 1px solid #243253; padding: 10px; color: #fff; border-radius: 8px; outline: none;">
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 6px;">
+                    <label style="color: #94a3b8; font-size: 0.85rem; font-weight: bold;">Fecha de Ingreso</label>
+                    <input type="date" name="fecha" [(ngModel)]="reoForm.fecha" required style="background: #0f172a; border: 1px solid #243253; padding: 10px; color: #fff; border-radius: 8px; outline: none;">
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 6px;">
+                    <label style="color: #4ade80; font-size: 0.85rem; font-weight: bold;">Pena Condenatoria</label>
+                    <div style="display: flex; gap: 5px;">
+                        <input type="number" name="tiempo" [(ngModel)]="reoForm.tiempo" required placeholder="Cantidad" style="flex: 1; background: #0f172a; border: 1px solid #243253; padding: 10px; color: #fff; border-radius: 8px; outline: none;">
+                        <select name="tipoTiempo" [(ngModel)]="tipoTiempo" style="width: 95px; background: #0f172a; border: 1px solid #243253; padding: 10px; color: #4ade80; border-radius: 8px; outline: none; font-weight: bold;">
+                            <option value="meses">Meses</option>
+                            <option value="anios">Años</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 6px;">
+                    <label style="color: #94a3b8; font-size: 0.85rem; font-weight: bold;">Pabellón de Asignación</label>
+                    <select name="pabellon" [(ngModel)]="reoForm.pabellon" style="background: #0f172a; border: 1px solid #243253; padding: 10px; color: #fff; border-radius: 8px; outline: none;">
+                        <option value="Bloque A">Bloque A</option>
+                        <option value="Bloque B">Bloque B</option>
+                        <option value="Bloque C">Bloque C</option>
+                        <option value="Máxima Seguridad">Máxima Seguridad</option>
+                    </select>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 6px;">
+                    <label style="color: #94a3b8; font-size: 0.85rem; font-weight: bold;">Nivel de Peligrosidad</label>
+                    <select name="nivel_peligrosidad" [(ngModel)]="reoForm.nivel_peligrosidad" style="background: #0f172a; border: 1px solid #243253; padding: 10px; color: #fff; border-radius: 8px; outline: none;">
+                        <option value="Baja">Baja</option>
+                        <option value="Media">Media</option>
+                        <option value="Alta">Alta</option>
+                        <option value="Máxima">Máxima</option>
+                    </select>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 6px;">
+                    <label style="color: #94a3b8; font-size: 0.85rem; font-weight: bold;">Estatus de Reclusión</label>
+                    <select name="estado" [(ngModel)]="reoForm.estado" style="background: #0f172a; border: 1px solid #243253; padding: 10px; color: #fff; border-radius: 8px; outline: none;">
+                        <option value="activo">Activo</option>
+                        <option value="sancionado">Sancionado</option>
+                        <option value="liberado">Liberado</option>
+                    </select>
+                </div>
+
+                <div style="grid-column: span 2; display: flex; gap: 10px; align-items: flex-end; margin-top: 5px;">
+                    <button type="submit" [disabled]="!f.valid" style="flex: 2; background: #00bfa5; color: #fff; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s;">
+                        <i class="fa-solid fa-floppy-disk"></i> {{ reoForm.id ? 'Guardar Cambios Judiciales' : 'Registrar en Sistema Penal' }}
+                    </button>
+                    <button type="button" *ngIf="reoForm.id" (click)="resetForm()" style="flex: 1; background: #475569; color: #fff; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer;">
+                        Cancelar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="content-card" style="background: #151d30; border: 1px solid #243253; padding: 24px; border-radius: 14px;">
+        <h2 style="font-size: 1.1rem; margin-top: 0; margin-bottom: 20px; color: #38bdf8;">
+            <i class="fa-solid fa-database"></i> Base de Datos de la Población Penal
+        </h2>
+        
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                <thead>
+                    <tr style="border-bottom: 2px solid #243253; color: #00bfa5; font-size: 0.85rem; text-transform: uppercase;">
+                        <th style="padding: 12px;">Foto</th>
+                        <th style="padding: 12px;">ID</th>
+                        <th style="padding: 12px;">Nombre Completo</th>
+                        <th style="padding: 12px;">Alias / Apodo</th>
+                        <th style="padding: 12px;">Documento (CI)</th>
+                        <th style="padding: 12px;">Delito Imputado</th>
+                        <th style="padding: 12px;">Fecha Ingreso</th>
+                        <th style="padding: 12px;">Condena</th>
+                        <th style="padding: 12px;">Ubicación</th>
+                        <th style="padding: 12px;">Peligrosidad</th>
+                        <th style="padding: 12px;">Estado</th>
+                        <th style="padding: 12px; text-align: center;">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody style="font-size: 0.9rem; color: #cbd5e1;">
+                    <tr *ngFor="let reo of listaReos" style="border-bottom: 1px solid rgba(36, 50, 83, 0.5);">
+                        <td style="padding: 12px;">
+                            <img [src]="reo.foto ? 'http://localhost:5000/static/uploads/reos/' + reo.foto : 'http://localhost:5000/static/uploads/reos/default_reo.png'" 
+                                 (error)="$any($event.target).src='http://localhost:5000/static/uploads/reos/default_reo.png'"
+                                 style="width: 42px; height: 48px; border-radius: 6px; object-fit: cover; border: 1px solid #243253;">
+                        </td>
+                        <td style="padding: 12px; font-weight: bold; color: #38bdf8;">#{{ reo.id }}</td>
+                        <td style="padding: 12px; font-weight: bold; color: #fff;">{{ reo.nombre }} {{ reo.apellido }}</td>
+                        
+                        <td style="padding: 12px; color: #ff9800; font-style: italic; font-weight: bold;">
+                            {{ reo.alias ? reo.alias : 'Sin alias' }}
+                        </td>
+                        
+                        <td style="padding: 12px;">{{ reo.ci }}</td>
+                        <td style="padding: 12px; color: #00bfa5;">{{ reo.delito }}</td>
+                        <td style="padding: 12px;">{{ reo.fecha_ingreso }}</td>
+                        
+                        <td style="padding: 12px; font-weight: 500;">
+                            {{ reo.tiempo_condena >= 12 && reo.tiempo_condena % 12 === 0 ? (reo.tiempo_condena / 12) + ' años' : reo.tiempo_condena + ' meses' }}
+                        </td>
+                        
+                        <td style="padding: 12px;">{{ reo.pabellon }}</td>
+                        <td style="padding: 12px;">
+                            <span [style.color]="reo.nivel_peligrosidad === 'Alta' || reo.nivel_peligrosidad === 'Máxima' ? '#ef4444' : '#10b981'">
+                                {{ reo.nivel_peligrosidad }}
+                            </span>
+                        </td>
+                        <td style="padding: 12px;">
+                            <span [style.color]="reo.estado === 'activo' ? '#10b981' : '#ef4444'" style="font-weight: bold; text-transform: uppercase;">
+                                {{ reo.estado }}
+                            </span>
+                        </td>
+                        <td style="padding: 12px; text-align: center;">
+                            <div style="display: flex; gap: 6px; justify-content: center;">
+                                <button type="button" (click)="editar(reo.id)" style="background: #f59e0b; color: #0f172a; border: none; padding: 6px 12px; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 0.75rem;">
+                                    Editar
+                                </button>
+                                <button type="button" (click)="eliminar(reo.id)" style="background: #ef4444; color: #fff; border: none; padding: 6px 12px; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 0.75rem;">
+                                    Borrar
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <tr *ngIf="!listaReos || listaReos.length === 0">
+                        <td colspan="12" style="text-align: center; padding: 40px; color: #64748b;">
+                            No se registran internos activos en la base de datos central.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

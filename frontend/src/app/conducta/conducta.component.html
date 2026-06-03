@@ -1,0 +1,132 @@
+<div class="workspace-wrapper">
+    
+    <header class="content-header">
+        <div class="header-title">
+            <h1><i class="fa-solid fa-gavel icon-header-crimson"></i> Control de Disciplina e Incidentes</h1>
+            <p>Registro de faltas intramuros y comportamiento para la calificación de beneficios legales e indultos.</p>
+        </div>
+    </header>
+
+    <div class="workspace-grid">
+        
+        <div class="content-card">
+            <div class="card-header text-crimson">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <h2>Reportar Infracción Penal</h2>
+            </div>
+            
+            <form (ngSubmit)="registrarSancion()" class="pro-form">
+                <div class="form-group">
+                    <label for="id_reo">Interno Implicado</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-user-shield input-icon"></i>
+                        <select name="id_reo" id="id_reo" [(ngModel)]="incidenteForm.id_reo" required>
+                            <option value="" disabled selected>Seleccione el recluso...</option>
+                            <option *ngFor="let r of reos" [value]="r.id">
+                                {{ r.nombre }} {{ r.apellido }} (CI: {{ r.ci }})
+                            </option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="gravedad">Gravedad de la Falta</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-scale-unbalanced input-icon"></i>
+                        <select name="gravedad" id="gravedad" [(ngModel)]="incidenteForm.gravedad" required>
+                            <option value="Leve">Falta Leve</option>
+                            <option value="Grave">Falta Grave</option>
+                            <option value="Muy Grave">Falta Muy Grave</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="fecha_incidente">Fecha del Suceso</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-calendar-day input-icon"></i>
+                        <input type="date" name="fecha_incidente" id="fecha_incidente" [(ngModel)]="incidenteForm.fecha_incidente" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="descripcion">Descripción del Incidente</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-align-left input-icon textarea-icon"></i>
+                        <textarea name="descripcion" id="descripcion" [(ngModel)]="incidenteForm.descripcion" rows="3" placeholder="Detalle lo sucedido (ej: posesión de artículos prohibidos, riña en patio...)" required></textarea>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="sancion_aplicada">Sanción Aplicada</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-handcuffs input-icon"></i>
+                        <input type="text" name="sancion_aplicada" id="sancion_aplicada" [(ngModel)]="incidenteForm.sancion_aplicada" placeholder="ej: Aislar 48 hrs, suspensión de visitas..." required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit btn-crimson">
+                    <i class="fa-solid fa-shield-halved"></i> Registrar Penalización
+                </button>
+            </form>
+        </div>
+
+        <div class="content-card">
+            <div class="card-header text-crimson" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <h2>Libro de Novedades y Sanciones</h2>
+                </div>
+                <input type="text" class="search-bar-conducta" placeholder="🔍 Filtrar por interno, CI o sanción..." [(ngModel)]="filtroTexto">
+            </div>
+            
+            <div class="table-responsive">
+                <table class="pro-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Interno</th>
+                            <th>Gravedad</th>
+                            <th>Descripción</th>
+                            <th>Sanción</th>
+                            <th>Fecha</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let inc of incidentesFiltrados">
+                            <td class="text-bold text-blue">#{{ inc.id_incidente }}</td>
+                            <td class="text-bold text-white">
+                                {{ inc.interno }}<br>
+                                <small class="text-sub-ci" style="color: #64748b; font-size: 11px;">CI: {{ inc.ci }}</small>
+                            </td>
+                            <td>
+                                <span class="badge-gravedad" [ngClass]="{
+                                    'leve': inc.gravedad === 'Leve',
+                                    'grave': inc.gravedad === 'Grave',
+                                    'muy-grave': inc.gravedad === 'Muy Grave'
+                                }">
+                                    <i *ngIf="inc.gravedad === 'Muy Grave'" class="fa-solid fa-skull" style="margin-right: 4px;"></i>
+                                    {{ inc.gravedad.toUpperCase() }}
+                                </span>
+                            </td>
+                            <td>
+                                <div class="text-truncate" style="max-width: 180px; color: #94a3b8;" [title]="inc.descripcion">
+                                    {{ inc.descripcion }}
+                                </div>
+                            </td>
+                            <td class="text-sancion-aplicada" style="color: #fca5a5; font-weight: 500;">{{ inc.sancion_aplicada }}</td>
+                            <td class="text-date-muted" style="font-size: 12px; color: #64748b;">{{ inc.fecha_incidente }}</td>
+                        </tr>
+
+                        <tr *ngIf="incidentesFiltrados.length === 0">
+                            <td colspan="6" class="text-center text-muted" style="padding: 24px; color: #64748b;">
+                                Ningún historial disciplinario coincide con los términos de búsqueda.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>

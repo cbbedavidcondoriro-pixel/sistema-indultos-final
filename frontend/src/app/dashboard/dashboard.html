@@ -1,0 +1,80 @@
+<div id="dashboard" class="dashboard-container">
+  <div class="title-header">Panel de Control Inteligente</div>
+
+  <div class="cards-layout">
+    <div class="card-p" style="border-left: 4px solid #10b981;">
+      <div class="card-icon verde"><i class="fa-solid fa-users"></i></div>
+      <div class="card-info">
+        <div class="number">{{ total_reos }}</div>
+        <div class="label">Población Penal</div>
+      </div>
+    </div>
+    
+    <div class="card-p" style="border-left: 4px solid #3b82f6;">
+      <div class="card-icon azul"><i class="fa-solid fa-user-shield"></i></div>
+      <div class="card-info">
+        <div class="number">{{ total_usuarios }}</div>
+        <div class="label">Operadores Activos</div>
+      </div>
+    </div>
+    
+    <div class="card-p" style="border-left: 4px solid #f59e0b;">
+      <div class="card-icon amarillo"><i class="fa-solid fa-calendar-check"></i></div>
+      <div class="card-info">
+        <div class="number">{{ visitas ? visitas.length : 0 }}</div>
+        <div class="label">Visitas Registradas</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-grid">
+    <div class="box-panel">
+      <h3>Estadísticas Generales</h3>
+      <div class="chart-wrapper" style="position: relative; height: 220px; width: 100%;">
+        <canvas id="grafica1"></canvas>
+      </div>
+    </div>
+
+    <div class="box-panel">
+      <h3>Alertas del Sistema</h3>
+      <div class="alerts-container">
+        <div *ngFor="let r of reos">
+          <div class="alert-item" *ngIf="r">
+            <span class="badge badge-pending">CONDENA</span> 
+            <p>El interno <strong>{{ r.nombre }}</strong> registra una pena de [{{ r.condena }} meses]</p>
+          </div>
+        </div>
+        <p *ngIf="!reos || reos.length === 0" class="no-data">
+          No hay expedientes penales registrados para procesar alertas.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="box-panel full-width">
+    <h3>Últimos Movimientos de Visitas</h3>
+    <div class="table-responsive">
+      <table class="custom-table">
+        <thead>
+          <tr>
+            <th>Visitante</th>
+            <th>Interno Escoltado</th>
+            <th>Fecha de Ingreso</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let v of visitas">
+            <td><strong>{{ v.visitante }}</strong></td>
+            <td>{{ v.interno }}</td>
+            <td><span class="date-tag">{{ v.fecha }}</span></td>
+          </tr>
+          <tr *ngIf="!visitas || visitas.length === 0">
+            <td colspan="3" class="empty-table-message" style="text-align: center; padding: 20px; color: #64748b;">
+              No se registran accesos de visitas en la base de datos central.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

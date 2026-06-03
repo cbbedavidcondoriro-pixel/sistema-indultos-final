@@ -1,0 +1,157 @@
+<div class="panel-instructor-container" *ngIf="!cargando">
+  
+  <div class="welcome-header">
+    <div class="welcome-text">
+      <h2><i class="fa-solid fa-chalkboard-user"></i> Panel de Evaluación Técnica</h2>
+      <p>Módulo de control de conducta laboral, acreditación de horas prácticas e industrialización intramuros.</p>
+    </div>
+    <button class="perfil-pill-btn" (click)="togglePerfil()">
+      <i class="fa-solid fa-id-badge"></i> 
+      {{ mostrarModalPerfil ? 'Ocultar Expediente' : 'Ver Mi Perfil Técnico' }}
+    </button>
+  </div>
+
+  <div class="instructor-profile-card-inline" *ngIf="mostrarModalPerfil">
+    <div class="card-profile-header">
+      <h3><i class="fa-solid fa-file-signature"></i> Datos del Servidor Público Acreditado</h3>
+      <button class="close-btn" (click)="togglePerfil()">&times;</button>
+    </div>
+    <div class="card-profile-body">
+      <div class="avatar-box">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Perfil Foto">
+        <span class="status-tag">Activo / Planta</span>
+      </div>
+      <div class="details-grid">
+        <div class="detail-item"><strong>Instructor Técnico:</strong> {{ instructor?.nombre }} {{ instructor?.apellido }}</div>
+        <div class="detail-item"><strong>Cédula de Identidad:</strong> {{ instructor?.ci }}</div>
+        <div class="detail-item"><strong>Edad del Servidor:</strong> {{ instructor?.edad }} años</div>
+        <div class="detail-item"><strong>Contacto Celular:</strong> {{ instructor?.telefono || '76875456' }}</div>
+        <div class="detail-item-full">
+          <strong>Talleres Habilitados para Impartir clases:</strong>
+          <div class="specialties-row">
+            <span class="spec-bubble" *ngFor="let s of instructor?.especialidades?.split(',')">
+              <i class="fa-solid fa-wrench"></i> {{ s.trim() }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="metrics-grid">
+    <div class="metric-box box-blue">
+      <div class="icon-section"><i class="fa-solid fa-user-group"></i></div>
+      <div class="data-section">
+        <h3>{{ totalAsignados }}</h3>
+        <p>Alumnos Inscritos</p>
+      </div>
+    </div>
+    <div class="metric-box box-orange">
+      <div class="icon-section"><i class="fa-solid fa-hourglass-half"></i></div>
+      <div class="data-section">
+        <h3>{{ totalPendientes }}</h3>
+        <p>Por Evaluar</p>
+      </div>
+    </div>
+    <div class="metric-box box-green">
+      <div class="icon-section"><i class="fa-solid fa-circle-check"></i></div>
+      <div class="data-section">
+        <h3>{{ totalEvaluados }}</h3>
+        <p>Notas Archivadas</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <div class="table-card-header">
+      <h3><i class="fa-solid fa-folder-open"></i> Padrón de Reclusos y Avance de Horas</h3>
+      <p>Lista oficial de internos registrados desde el módulo central de administración.</p>
+    </div>
+
+    <table class="dashboard-table">
+      <thead>
+        <tr>
+          <th>Interno / Recluso</th>
+          <th>Cédula de Identidad</th>
+          <th>Taller y Curso</th>
+          <th>Horario Asignado</th>
+          <th>Horas Acumuladas</th>
+          <th>Estado</th>
+          <th>Acciones de Evaluación</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let reo of reosAsignados">
+          <td class="reo-name-cell">
+            <i class="fa-solid fa-user-shield reo-icon"></i> 
+            <strong>{{ reo.reo_nombre }} {{ reo.reo_apellido }}</strong>
+            <br><small class="text-gray">Pabellón: {{ reo.pabellon || 'Bloque Común' }}</small>
+          </td>
+          <td>{{ reo.reo_ci }}</td>
+          <td><span class="course-pill">{{ reo.nombre_curso }}</span></td>
+          <td><span class="time-pill"><i class="fa-regular fa-clock"></i> {{ reo.horario }}</span></td>
+          <td class="text-center font-bold">{{ reo.horas_acumuladas }} hrs</td>
+          <td>
+            <span class="status-badge" [ngClass]="reo.estado_matricula === 'Finalizado' ? 'bg-green' : 'bg-orange'">
+              {{ reo.estado_matricula === 'Finalizado' ? 'Calificado' : 'Pendiente' }}
+            </span>
+          </td>
+          <td>
+            <button class="btn-evaluar" *ngIf="reo.estado_matricula !== 'Finalizado'" (click)="abrirEvaluacion(reo)">
+              <i class="fa-solid fa-star-half-stroke"></i> Evaluar Interno
+            </button>
+            <span class="text-completed" *ngIf="reo.estado_matricula === 'Finalizado'">
+              <i class="fa-solid fa-circle-check text-green"></i> Nota Firmada: <strong>{{ reo.calificacion_instructor }}</strong>
+            </span>
+          </td>
+        </tr>
+        <tr *ngIf="reosAsignados.length === 0">
+          <td colspan="7" class="no-data-cell">
+            <i class="fa-solid fa-triangle-exclamation"></i> No hay reos asignados a tus cursos actualmente. Asegúrate de vincularlos desde la sección "Talleres" del Administrador.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="modal-backdrop" *ngIf="reoSeleccionado">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h4><i class="fa-solid fa-square-poll-vertical"></i> Certificar Desempeño Técnico</h4>
+        <button class="close-btn" (click)="cerrarEvaluacion()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-alert-text">
+          Registrando evaluación para el interno <strong>{{ reoSeleccionado.reo_nombre }} {{ reoSeleccionado.reo_apellido }}</strong> en el taller de <strong>{{ reoSeleccionado.nombre_curso }}</strong>.
+        </p>
+
+        <div class="form-group">
+          <label>Nivel de Rendimiento y Calificación</label>
+          <select [(ngModel)]="calificacionSeleccionada" class="form-control">
+            <option>Excelente (Progreso Óptimo)</option>
+            <option>Bueno (Cumple las medidas)</option>
+            <option>Regular (Requiere Supervisión Colectiva)</option>
+            <option>Deficiente (Mal uso de Maquinarias)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Horas Prácticas Laborales a Acreditar Hoy</label>
+          <input type="number" [(ngModel)]="horasAcreditar" class="form-control" min="1" max="12">
+        </div>
+
+        <div class="form-group">
+          <label>Observaciones de Reinserción Social (Comportamiento, disciplina, puntualidad)</label>
+          <textarea [(ngModel)]="observacionesInstructor" rows="4" class="form-control" placeholder="Escribe el reporte del interno aquí..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" (click)="cerrarEvaluacion()">Cancelar</button>
+        <button class="btn-primary-save" (click)="guardarCalificacion()">
+          <i class="fa-solid fa-signature"></i> Guardar y Firmar Nota
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>

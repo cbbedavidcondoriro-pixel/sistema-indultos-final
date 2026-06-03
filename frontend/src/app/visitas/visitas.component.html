@@ -1,0 +1,145 @@
+<div class="content-visitas">
+    
+    <div class="panel-header-visitas">
+        <h2><i class="fa-solid fa-id-card-clip"></i> Control de Accesos y Visitas</h2>
+        <p>Monitoreo en tiempo real de pases de ingreso, control de lazos familiares y temporizadores de seguridad penal</p>
+    </div>
+
+    <div class="card-box-visitas">
+        <h3><i class="fa-solid fa-user-shield"></i> Registrar Nuevo Acceso de Visitante</h3>
+        
+        <form (ngSubmit)="guardar()">
+            <div class="inputs-block-mesh">
+                <div class="form-group-visitas">
+                    <label>Nombre del Visitante</label>
+                    <input type="text" name="nombre_visitante" [(ngModel)]="visitaForm.nombre_visitante" placeholder="Nombre completo del ciudadano" required>
+                </div>
+                
+                <div class="form-group-visitas">
+                    <label>Documento de Identidad (CI)</label>
+                    <input type="text" name="ci" [(ngModel)]="visitaForm.ci" placeholder="Cédula de identidad" required>
+                </div>
+                
+                <div class="form-group-visitas">
+                    <label>Interno a Visitar</label>
+                    <select name="id_reo" [(ngModel)]="visitaForm.id_reo" required>
+                        <option value="" disabled selected>Seleccione el interno...</option>
+                        <option *ngFor="let r of reos" [value]="r.id" [disabled]="r.esta_ocupado > 0">
+                            #{{ r.id }} - {{ r.nombre }} {{ r.apellido }} ({{ r.pabellon || 'Sin pabellón' }})
+                            {{ r.esta_ocupado > 0 ? ' ⛔ [CON VISITA ACTIVA]' : ' ✅ [LIBRE]' }}
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group-visitas">
+                    <label>Parentesco / Vínculo</label>
+                    <input type="text" name="parentesco" [(ngModel)]="visitaForm.parentesco" placeholder="Ej. Madre, Abogado, Conyuge" required>
+                </div>
+
+                <div class="form-group-visitas">
+                    <label>Tiempo Autorizado (En Horas)</label>
+                    <input type="number" name="horas_permitidas" [(ngModel)]="visitaForm.horas_permitidas" min="1" max="24" required>
+                </div>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end;">
+                <button type="submit" class="btn-submit-cyber">
+                    <i class="fa-solid fa-door-open"></i> Conceder Ingreso y Activar Reloj
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card-box-visitas">
+        <h3><i class="fa-solid fa-clock-rotate-left"></i> Bitácora de Visitas Activas</h3>
+        <div class="table-responsive">
+            <table class="table-visitas">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Visitante</th>
+                        <th>Cédula (CI)</th>
+                        <th>Interno Custodiado</th>
+                        <th>Hora Entrada</th>
+                        <th>Vínculo</th>
+                        <th>Autorizado</th>
+                        <th>Tiempo Restante</th>
+                        <th style="text-align: center;">Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let v of visitas" [style.background]="v.esExpirado ? '#2a1418' : ''">
+                        <td style="font-family: monospace; color: #10b981; font-weight: bold;">#{{ v.id }}</td>
+                        <td><strong>{{ v.nombre_visitante }}</strong></td>
+                        <td>{{ v.ci }}</td>
+                        <td>
+                            <span style="color:#38bdf8; font-weight: 500;">{{ v.reo_nombre }} {{ v.reo_apellido }}</span> 
+                            <small style="color:#64748b; display: block; font-size: 11px;">ID Interno: #{{ v.id_reo }}</small>
+                        </td>
+                        <td>
+                            <span class="time-stamp-badge">{{ v.fecha }}</span>
+                        </td>
+                        <td><span class="badge-relationship">{{ v.parentesco }}</span></td>
+                        <td><span style="color: #94a3b8; font-weight: bold;">{{ v.horas_permitidas }} Hrs</span></td>
+                        <td>
+                            <div class="timer-container">
+                                <div class="timer-display" [ngClass]="v.esExpirado ? 'timer-expired' : 'timer-running'">
+                                    {{ v.tiempoRestante }}
+                                </div>
+                            </div>
+                        </td>
+                        <td style="text-align: center;">
+                            <button class="btn-action-delete" (click)="eliminar(v.id)">
+                                <i class="fa-solid fa-door-closed"></i> Salida
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr *ngIf="!visitas || visitas.length === 0">
+                        <td colspan="9" style="text-align: center; padding: 25px; color: #64748b;">
+                            No se registran accesos de visitas activos en el penal actualmente.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card-box-visitas" style="border-top: 2px solid #3b82f6; margin-top: 30px;">
+        <h3><i class="fa-solid fa-box-archive"></i> Historial de Salidas / Archivo General</h3>
+        <div class="table-responsive">
+            <table class="table-visitas" style="opacity: 0.85;">
+                <thead>
+                    <tr style="background: #1e293b;">
+                        <th>ID Pase</th>
+                        <th>Visitante</th>
+                        <th>Cédula (CI)</th>
+                        <th>Interno Visitado</th>
+                        <th>Vínculo</th>
+                        <th>Hora Entrada</th>
+                        <th>Hora Salida</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let h of historial">
+                        <td style="color: #64748b;">#{{ h.id }}</td>
+                        <td>{{ h.nombre_visitante }}</td>
+                        <td>{{ h.ci }}</td>
+                        <td style="color: #a7f3d0;">{{ h.reo_nombre }} {{ h.reo_apellido }}</td>
+                        <td><span class="badge-relationship" style="background:#334155;">{{ h.parentesco }}</span></td>
+                        <td><small>{{ h.fecha_entrada }}</small></td>
+                        <td><small style="color: #f43f5e; font-weight: bold;">{{ h.fecha_salida }}</small></td>
+                        <td><span style="color:#10b981; font-weight: bold;"><i class="fa-solid fa-circle-check"></i> Concluido</span></td>
+                    </tr>
+                    <tr *ngIf="!historial || historial.length === 0">
+                        <td colspan="8" style="text-align: center; padding: 20px; color: #64748b;">
+                            No hay registros archivados en el historial todavía.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>

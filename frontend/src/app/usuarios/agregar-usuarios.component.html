@@ -1,0 +1,192 @@
+<div class="view-container">
+  
+  <div class="header-seccion-pro">
+    <h2><i class="fa-solid fa-user-plus text-cyan"></i> Panel de Alta de Personal Judicial y Operativo</h2>
+    <p class="text-muted">Creación de credenciales criptográficas de acceso y asignación de perfiles funcionales.</p>
+  </div>
+
+  <div class="card-formulario-cristal">
+    <form (ngSubmit)="registrarUsuarioSistema()" autocomplete="off">
+      
+      <h3 class="subtitle-form"><i class="fa-solid fa-key"></i> 1. Credenciales de Acceso Colectivo</h3>
+      
+      <div class="grid-layout-2-columnas">
+        <div class="form-group">
+          <label>Nombre Completo del Servidor Público <span class="required">*</span></label>
+          <input type="text" [(ngModel)]="nuevoUsuario.nombreCompleto" name="nombreCompleto" placeholder="Ej: Dr. Carlos Mendoza Ramos" class="input-pro" required>
+        </div>
+
+        <div class="form-group">
+          <label>Identificador Único (Username) <span class="required">*</span></label>
+          <input type="text" [(ngModel)]="nuevoUsuario.username" name="username" placeholder="Ej: cmendoza" class="input-pro" required>
+        </div>
+
+        <div class="form-group">
+          <label>Contraseña de Seguridad Inicial <span class="required">*</span></label>
+          <input type="password" [(ngModel)]="nuevoUsuario.password" name="password" placeholder="••••••••••••" class="input-pro" required>
+        </div>
+
+        <div class="form-group">
+          <label>Rol Funcional Asignado <span class="required">*</span></label>
+          <select [(ngModel)]="nuevoUsuario.rol" name="rol" class="select-pro">
+            <option value="funcionario">Funcionario General</option>
+            <option value="abogado">Abogado / Defensor Legal</option>
+            <option value="social">Trabajador Social</option>
+            <option value="comite">Miembro de Comité Evaluador</option>
+            <option value="guardia">Guardia de Seguridad Penitenciaria</option>
+            <option value="medico">Médico de Guardia</option>
+            <option value="instructor">Instructor de Talleres Técnicos</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="instructor-extra-panel" *ngIf="nuevoUsuario.rol === 'instructor'">
+        
+        <div class="divider-intern-form"></div>
+        
+        <h3 class="subtitle-form text-cyan">
+          <i class="fa-solid fa-graduation-cap"></i> 2. Expediente Técnico del Instructor y Profesiones Habilitadas
+        </h3>
+
+        <div class="grid-layout-3-columnas">
+          <div class="form-group">
+            <label>Cédula de Identidad (CI) <span class="required">*</span></label>
+            <input type="text" [(ngModel)]="datosInstructor.ci" name="ci" placeholder="Ej: 8439291 LP" class="input-pro">
+          </div>
+
+          <div class="form-group">
+            <label>Edad Cronológica <span class="required">*</span></label>
+            <input type="number" [(ngModel)]="datosInstructor.edad" name="edad" placeholder="Ej: 42" class="input-pro" min="18">
+          </div>
+
+          <div class="form-group">
+            <label>Teléfono Celular / Contacto</label>
+            <input type="text" [(ngModel)]="datosInstructor.telefono" name="telefono" placeholder="Ej: 77291039" class="input-pro">
+          </div>
+        </div>
+
+        <div class="form-group margin-top-pro">
+          <label>Fotografía Oficial de Identificación del Instructor</label>
+          <div class="file-upload-wrapper-pro">
+            <input type="file" (change)="onFotoChange($event)" accept="image/*" class="input-file-hidden" id="fotoInst">
+            <label for="fotoInst" class="file-upload-label-btn">
+              <i class="fa-solid fa-cloud-arrow-up"></i> 
+              {{ fotoSeleccionada ? 'Archivo cargado: ' + fotoSeleccionada.name : 'Subir imagen oficial (jpg, png)' }}
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group margin-top-pro">
+          <label>Especialidades y Áreas Técnicas de Dominio <span class="required">*</span></label>
+          <p class="help-text-mini">Seleccione una o más opciones para vincular al instructor a las categorías de los talleres habilitados.</p>
+          
+          <div class="chips-container-grid">
+            <button type="button" *ngFor="let esp of listaEspecialidadesDisponibles" 
+                    class="chip-button"
+                    [class.active-chip]="especialidadesSeleccionadas.includes(esp)"
+                    (click)="toggleEspecialidad(esp)">
+              <i class="fa-solid" [class.fa-check]="especialidadesSeleccionadas.includes(esp)" [class.fa-plus]="!especialidadesSeleccionadas.includes(esp)"></i>
+              {{ esp }}
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="actions-wrapper-form">
+        <button type="submit" class="btn-submit-pro">
+          <i class="fa-solid fa-circle-check"></i> Registrar e Inicializar Credenciales
+        </button>
+      </div>
+
+    </form>
+  </div>
+
+  <div class="topbar-divider" style="margin: 40px 0;"></div>
+
+  <div class="header-seccion-pro">
+    <h3><i class="fa-solid fa-users-gear text-cyan"></i> Personal y Usuarios Registrados</h3>
+    <p class="text-muted">Cuentas activas con autorización de logs y operaciones en base de datos.</p>
+  </div>
+
+  <div class="card-formulario-cristal style-table-container" style="padding: 15px; overflow-x: auto;">
+    <table class="table-pro-neon" style="width: 100%; border-collapse: collapse; text-align: left; color: #fff;">
+      <thead>
+        <tr style="border-bottom: 2px solid rgba(0, 242, 254, 0.3); background: rgba(0, 0, 0, 0.2);">
+          <th style="padding: 12px;">ID</th>
+          <th style="padding: 12px;">Nombre del Servidor Público</th>
+          <th style="padding: 12px;">Identificador (Username)</th>
+          <th style="padding: 12px;">Rol del Sistema</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let usuario of listaUsuarios" style="border-bottom: 1px solid rgba(255, 255, 255, 0.08); transition: background 0.2s;" onmouseover="this.style.backgroundColor='rgba(0, 242, 254, 0.05)'" onmouseout="this.style.backgroundColor='transparent'">
+          <td style="padding: 12px; font-weight: bold; color: #00f2fe;">#{{ usuario.id_usuario }}</td>
+          <td style="padding: 12px;">{{ usuario.nombre }}</td>
+          <td style="padding: 12px; font-family: monospace; color: #a5f3fc;">{{ usuario.username }}</td>
+          <td style="padding: 12px;">
+            <span [ngClass]="{
+              'badge-instructor': usuario.rol === 'instructor',
+              'badge-guardia': usuario.rol === 'guardia',
+              'badge-medico': usuario.rol === 'medico',
+              'badge-legal': usuario.rol === 'abogado' || usuario.rol === 'comite',
+              'badge-default-role': usuario.rol !== 'instructor' && usuario.rol !== 'guardia' && usuario.rol !== 'medico' && usuario.rol !== 'abogado' && usuario.rol !== 'comite'
+            }" style="padding: 4px 10px; border-radius: 4px; font-size: 0.85rem; font-weight: 500; display: inline-block;">
+              {{ usuario.rol | uppercase }}
+            </span>
+          </td>
+        </tr>
+        <tr *ngIf="listaUsuarios.length === 0">
+          <td colspan="4" style="text-align: center; padding: 20px; color: rgba(255,255,255,0.4);">Ningún usuario del sistema inicializado en la base de datos.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="margin-top: 40px;"></div>
+
+  <div class="header-seccion-pro">
+    <h3><i class="fa-solid fa-graduation-cap text-cyan"></i> Planta de Instructores de Reinserción Social</h3>
+    <p class="text-muted">Perfiles técnicos homologados y asignación de talleres productivos penitenciarios.</p>
+  </div>
+
+  <div class="card-formulario-cristal style-table-container" style="padding: 15px; overflow-x: auto;">
+    <table class="table-pro-neon" style="width: 100%; border-collapse: collapse; text-align: left; color: #fff;">
+      <thead>
+        <tr style="border-bottom: 2px solid rgba(0, 242, 254, 0.3); background: rgba(0, 0, 0, 0.2);">
+          <th style="padding: 12px; text-align: center;">Identificación</th>
+          <th style="padding: 12px;">Instructor</th>
+          <th style="padding: 12px;">Cédula (CI)</th>
+          <th style="padding: 12px;">Edad</th>
+          <th style="padding: 12px;">Contacto</th>
+          <th style="padding: 12px;">Especialidades Técnicas Asignadas</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let inst of listaInstructores" style="border-bottom: 1px solid rgba(255, 255, 255, 0.08); transition: background 0.2s;" onmouseover="this.style.backgroundColor='rgba(0, 242, 254, 0.05)'" onmouseout="this.style.backgroundColor='transparent'">
+          <td style="padding: 12px; text-align: center;">
+            <img [src]="'http://localhost:5000/static/uploads/instructores/' + inst.foto" 
+                 alt="Foto Inst" 
+                 style="width: 45px; height: 45px; border-radius: 50%; object-fit: cover; border: 2px solid #00f2fe; box-shadow: 0 0 8px rgba(0,242,254,0.4);"
+                 onerror="this.src='http://localhost:5000/static/uploads/instructores/default_instructor.png'">
+          </td>
+          <td style="padding: 12px; font-weight: 500;">{{ inst.nombre }} {{ inst.apellido }}</td>
+          <td style="padding: 12px; color: #cbd5e1;">{{ inst.ci }}</td>
+          <td style="padding: 12px; color: #cbd5e1;">{{ inst.edad }} años</td>
+          <td style="padding: 12px; color: #a5f3fc; font-family: monospace;">{{ inst.telefono || 'Sin Teléfono' }}</td>
+          <td style="padding: 12px;">
+            <div style="display: flex; flex-wrap: wrap; gap: 4px;">
+              <span style="background: rgba(0, 242, 254, 0.15); color: #00f2fe; border: 1px solid rgba(0, 242, 254, 0.3); padding: 2px 8px; border-radius: 12px; font-size: 0.8rem;">
+                {{ inst.especialidades }}
+              </span>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="listaInstructores.length === 0">
+          <td colspan="6" style="text-align: center; padding: 20px; color: rgba(255,255,255,0.4);">No existen instructores con especialidades dadas de alta.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>

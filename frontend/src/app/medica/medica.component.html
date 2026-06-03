@@ -1,0 +1,150 @@
+<div class="workspace-wrapper">
+    
+    <header class="content-header">
+        <div class="header-title">
+            <h1><i class="fa-solid fa-heart-pulse icon-header-sky"></i> Sanidad y Control Médico Penitenciario</h1>
+            <p>Gestión de cuadros clínicos, tratamientos y certificación de enfermedades crónicas humanitarias.</p>
+        </div>
+    </header>
+
+    <div class="workspace-grid">
+        
+        <div class="content-card">
+            <div class="card-header text-sky">
+                <i class="fa-solid fa-file-medical"></i>
+                <h2>Registrar Ficha Médica</h2>
+            </div>
+
+            <div class="medical-identity-box" *ngIf="reoSeleccionado">
+                <div class="med-avatar-wrapper">
+                    <img [src]="reoSeleccionado.foto ? 'http://localhost:5000/uploads/reos/' + reoSeleccionado.foto : 'assets/no-profile.png'" 
+                         alt="Foto del interno" class="med-reo-photo">
+                </div>
+                <div class="med-identity-info">
+                    <h4>{{ reoSeleccionado.nombre }} {{ reoSeleccionado.apellido }}</h4>
+                    <p><span class="label-ci">CÉDULA:</span> {{ reoSeleccionado.ci }}</p>
+                    <span class="badge-verificado"><i class="fa-solid fa-circle-check"></i> Identidad Confirmada</span>
+                </div>
+            </div>
+            
+            <form (ngSubmit)="registrarFicha()" class="pro-form" style="margin-top: 15px;">
+                <div class="form-group">
+                    <label for="id_reo">Paciente / Interno</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-user-injured input-icon"></i>
+                        <select name="id_reo" id="id_reo" [(ngModel)]="medicaForm.id_reo" (change)="onReoChange()" required>
+                            <option value="" disabled selected>Seleccione el recluso...</option>
+                            <option *ngFor="let r of reos" [value]="r.id">
+                                {{ r.nombre }} {{ r.apellido }} (CI: {{ r.ci }})
+                            </option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="diagnostico">Diagnóstico / Patología</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-stethoscope input-icon"></i>
+                        <input type="text" name="diagnostico" id="diagnostico" [(ngModel)]="medicaForm.diagnostico" placeholder="Ej: Insuficiencia Renal, Diabetes Tipo II" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="fecha_consulta">Fecha de Evaluación</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-calendar-check input-icon"></i>
+                        <input type="date" name="fecha_consulta" id="fecha_consulta" [(ngModel)]="medicaForm.fecha_consulta" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="descripcion_sintomas">Sintomatología Completa</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-notes-medical input-icon textarea-icon"></i>
+                        <textarea name="descripcion_sintomas" id="descripcion_sintomas" [(ngModel)]="medicaForm.descripcion_sintomas" rows="2" placeholder="Describa el estado físico actual del interno..." required></textarea>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="tratamiento_requerido">Tratamiento / Medicación Asignada</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-pills input-icon textarea-icon"></i>
+                        <textarea name="tratamiento_requerido" id="tratamiento_requerido" [(ngModel)]="medicaForm.tratamiento_requerido" rows="2" placeholder="Fármacos, dosis o requerimientos de trasbordo..." required></textarea>
+                    </div>
+                </div>
+
+                <div class="form-group checkbox-container">
+                    <input type="checkbox" name="cronico" id="cronico" [(ngModel)]="medicaForm.cronico">
+                    <label for="cronico">
+                        ¿Es una condición crónica/terminal?<br>
+                        <small>Habilita prioridad de evaluación para indulto humanitario.</small>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-submit btn-sky">
+                    <i class="fa-solid fa-notes-medical"></i> Archivar Ficha Clínica
+                </button>
+            </form>
+        </div>
+
+        <div class="content-card">
+            <div class="card-header text-sky" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fa-solid fa-book-medical"></i>
+                    <h2>Historial y Expedientes Médicos</h2>
+                </div>
+                <input type="text" class="search-bar-medica" placeholder="🔍 Buscar por interno o diagnóstico..." [(ngModel)]="filtroTexto">
+            </div>
+            
+            <div class="table-responsive">
+                <table class="pro-table">
+                    <thead>
+                        <tr>
+                            <th>Ficha</th>
+                            <th>Paciente</th>
+                            <th>Diagnóstico</th>
+                            <th>Tratamiento</th>
+                            <th>Condición</th>
+                            <th>Fecha</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let hm of historialFiltrado">
+                            <td class="text-bold text-muted">#{{ hm.id_historial }}</td>
+                            <td>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <img [src]="hm.foto ? 'http://localhost:5000/uploads/reos/' + hm.foto : 'assets/no-profile.png'" 
+                                         style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 1px solid #38bdf8;">
+                                    <div>
+                                        <strong class="text-white">{{ hm.interno }}</strong>
+                                        <small style="display: block; color: #64748b; font-size: 11px;">CI: {{ hm.ci }}</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-sky text-medium" style="font-weight: 600;">{{ hm.diagnostico }}</td>
+                            <td>
+                                <div class="text-truncate" style="max-width: 150px; color: #94a3b8;" [title]="hm.tratamiento_requerido">
+                                    {{ hm.tratamiento_requerido }}
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge-alerta" [ngClass]="hm.cronico === 1 ? 'cronico' : 'ambulatorio'">
+                                    <span class="dot"></span>
+                                    {{ hm.cronico === 1 ? 'CRÍTICO' : 'ESTABLE' }}
+                                </span>
+                            </td>
+                            <td class="text-date-muted" style="font-size: 12px; color: #64748b;">{{ hm.fecha_consulta }}</td>
+                        </tr>
+
+                        <tr *ngIf="historialFiltrado.length === 0">
+                            <td colspan="6" class="text-center text-muted" style="padding: 24px;">
+                                No se registran expedientes que coincidan con la búsqueda.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,276 @@
+.workspace-wrapper {
+    --bg-card: #151d30;
+    --bg-input: #0f172a;
+    --border-color: #243253;
+    --text-primary: #ffffff;
+    --text-muted: #64748b;
+    --text-blue: #38bdf8;
+    --color-crimson: #ef4444;
+    
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.content-header {
+    margin-bottom: 24px;
+}
+
+.icon-header-crimson {
+    color: var(--color-crimson);
+}
+
+.header-title h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--text-primary);
+}
+
+.header-title p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* GRID ESTRUCTURAL */
+.workspace-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 24px;
+    align-items: start;
+}
+
+@media (max-width: 1200px) {
+    .workspace-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.content-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 24px;
+    border-radius: 14px;
+    height: fit-content;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.card-header h2 {
+    font-size: 1.1rem;
+    margin: 0;
+    color: var(--text-primary);
+}
+
+.text-crimson {
+    color: var(--color-crimson);
+}
+
+/* FORMULARIO DE REPORTE */
+.pro-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    color: #94a3b8;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 12px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    pointer-events: none;
+}
+
+.textarea-icon {
+    top: 14px;
+}
+
+.pro-form select,
+.pro-form input[type="text"],
+.pro-form input[type="date"],
+.pro-form textarea {
+    width: 100%;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 10px 12px 10px 38px;
+    border-radius: 8px;
+    outline: none;
+    font-size: 0.95rem;
+    transition: border-color 0.25s, box-shadow 0.25s;
+    box-sizing: border-box;
+}
+
+.pro-form select:focus,
+.pro-form input:focus,
+.pro-form textarea:focus {
+    border-color: var(--color-crimson);
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+
+.pro-form textarea {
+    resize: none;
+}
+
+.btn-submit {
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 0.95rem;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.btn-crimson {
+    background-color: var(--color-crimson);
+}
+
+.btn-crimson:hover {
+    background-color: #dc2626;
+    transform: translateY(-1px);
+}
+
+/* TABLA INSTITUCIONAL */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.pro-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: left;
+}
+
+.pro-table th {
+    padding: 12px;
+    border-bottom: 2px solid var(--border-color);
+    color: var(--color-crimson);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.pro-table td {
+    padding: 12px;
+    border-bottom: 1px solid rgba(36, 50, 83, 0.5);
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    vertical-align: middle;
+}
+
+.pro-table tr:hover td {
+    background-color: rgba(255, 255, 255, 0.01);
+}
+
+.text-bold { font-weight: 600; }
+.text-white { color: #ffffff; }
+.text-blue { color: var(--text-blue); }
+.text-sub-ci { color: var(--text-muted); font-size: 0.75rem; }
+.text-sancion-aplicada { color: #10b981; font-weight: 500; }
+.text-date-muted { font-size: 0.8rem; color: var(--text-muted); }
+
+.text-truncate {
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* BADGES DINÁMICOS DE DISCIPLINA */
+.badge-gravedad {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.badge-gravedad.leve {
+    background-color: rgba(245, 158, 11, 0.15);
+    color: #f59e0b;
+}
+
+.badge-gravedad.grave {
+    background-color: rgba(239, 68, 68, 0.15);
+    color: var(--color-crimson);
+}
+
+.badge-gravedad.muy-grave {
+    background-color: var(--color-crimson);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(239, 68, 68, 0.3);
+}
+
+.text-center { text-align: center; }
+.text-muted { color: var(--text-muted); }
+
+.search-bar-conducta {
+    background: #0f172a;
+    border: 1px solid #334155;
+    color: #f8fafc;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    outline: none;
+    width: 250px;
+    transition: all 0.3s ease;
+}
+.search-bar-conducta:focus {
+    border-color: #ef4444;
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.2);
+}
+
+/* Badges profesionales para niveles de gravedad */
+.badge-gravedad {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: bold;
+    display: inline-block;
+}
+.badge-gravedad.leve {
+    background: rgba(56, 189, 248, 0.15);
+    color: #38bdf8;
+}
+.badge-gravedad.grave {
+    background: rgba(245, 158, 11, 0.15);
+    color: #f59e0b;
+}
+.badge-gravedad.muy-grave {
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.4);
+}

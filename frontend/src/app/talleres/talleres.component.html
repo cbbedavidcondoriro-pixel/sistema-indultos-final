@@ -1,0 +1,167 @@
+<div class="workspace-wrapper">
+    
+    <header class="content-header">
+        <div class="header-title">
+            <h1><i class="fa-solid fa-graduation-cap icon-header-purple"></i> Programa de Reinserción Social y Readaptación</h1>
+            <p>Monitoreo de créditos educativos, asignaciones horarias técnicos y rendimiento ocupacional intramuros.</p>
+        </div>
+    </header>
+
+    <div class="workspace-grid">
+        
+        <div class="content-card">
+            <div class="card-header text-purple">
+                <i class="fa-solid fa-book-open-reader"></i>
+                <h2>Asignar Actividad</h2>
+            </div>
+
+            <div class="taller-identity-box" *ngIf="reoSeleccionado">
+                <div class="taller-avatar-wrapper">
+                    <img [src]="reoSeleccionado.foto ? 'http://localhost:5000/uploads/reos/' + reoSeleccionado.foto : 'assets/no-profile.png'" 
+                         alt="Foto del interno" class="taller-reo-photo">
+                </div>
+                <div class="taller-identity-info">
+                    <h4>{{ reoSeleccionado.nombre }} {{ reoSeleccionado.apellido }}</h4>
+                    <p><span class="label-ci">CÉDULA:</span> {{ reoSeleccionado.ci }}</p>
+                    <span class="badge-taller-verificado"><i class="fa-solid fa-id-card"></i> Postulante Seleccionado</span>
+                </div>
+            </div>
+            
+            <form (ngSubmit)="registrarProgreso()" class="pro-form" style="margin-top: 15px;">
+                
+                <div class="form-group">
+                    <label for="id_reo">Interno Postulante</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-user-graduate input-icon"></i>
+                        <select name="id_reo" id="id_reo" [(ngModel)]="tallerForm.id_reo" (change)="onReoChange()" required>
+                            <option value="" disabled selected>Seleccione el recluso...</option>
+                            <option *ngFor="let r of reos" [value]="r.id">
+                                {{ r.nombre }} {{ r.apellido }} (CI: {{ r.ci }})
+                            </option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="nombre_curso">Programa / Taller Ocupacional</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-hammer input-icon"></i>
+                        <select name="nombre_curso" id="nombre_curso" [(ngModel)]="tallerForm.nombre_curso" (change)="onCursoChange()" required>
+                            <option value="" disabled selected>Seleccione la especialidad laboral...</option>
+                            <option value="Carpintería y Ebanistería">Carpintería y Ebanistería</option>
+                            <option value="Panadería e Industrialización Alimentaria">Panadería e Industrialización Alimentaria</option>
+                            <option value="Sastrería y Confección Textil">Sastrería y Confección Textil</option>
+                            <option value="Cómputo y Alfabetización Digital">Cómputo y Alfabetización Digital</option>
+                            <option value="Educación Secundaria Obligatoria">Educación Secundaria Obligatoria</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="id_instructor">Instructor Habilitado a Cargo</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-user-tie input-icon"></i>
+                        <select name="id_instructor" id="id_instructor" [(ngModel)]="tallerForm.id_instructor" [disabled]="instructores.length === 0" required>
+                            <option value="" disabled selected>Seleccione el instructor...</option>
+                            <option *ngFor="let inst of instructores" [value]="inst.id_instructor">
+                                {{ inst.nombre_completo }} — (Habilidades: {{ inst.especialidades }})
+                            </option>
+                        </select>
+                    </div>
+                    <small *ngIf="instructores.length === 0 && tallerForm.nombre_curso" class="text-orange" style="margin-top: 4px; display: block;">
+                        * No existen instructores registrados con esta profesión específica.
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="horario">Horario Asignado</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-clock input-icon"></i>
+                        <select name="horario" id="horario" [(ngModel)]="tallerForm.horario" required>
+                            <option value="09:00 - 12:00">Mañana (09:00 a 12:00)</option>
+                            <option value="14:00 - 17:00">Tarde (14:00 a 17:00)</option>
+                            <option value="09:00 - 16:00">Jornada Completa (09:00 a 16:00)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="fecha_inscripcion">Fecha de Incorporación / Inicio</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-calendar-plus input-icon"></i>
+                        <input type="date" name="fecha_inscripcion" id="fecha_inscripcion" [(ngModel)]="tallerForm.fecha_inscripcion" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit btn-purple">
+                    <i class="fa-solid fa-plus"></i> Registrar Asignación de Taller
+                </button>
+            </form>
+        </div>
+
+        <div class="content-card">
+            <div class="card-header text-purple" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fa-solid fa-address-book"></i>
+                    <h2>Padrón de Alumnos y Créditos Laborales</h2>
+                </div>
+                <input type="text" class="search-bar-talleres" placeholder="🔍 Buscar por alumno, taller o instructor..." [(ngModel)]="filtroTexto">
+            </div>
+            
+            <div class="table-responsive">
+                <table class="pro-table">
+                    <thead>
+                        <tr>
+                            <th>Alumno</th>
+                            <th>Taller / Curso</th>
+                            <th>Instructor Asignado</th>
+                            <th>Horario</th>
+                            <th>Progreso (Hrs)</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let t of talleresFiltrados">
+                            <td>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <img [src]="t.foto ? 'http://localhost:5000/uploads/reos/' + t.foto : 'assets/no-profile.png'" 
+                                         style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 1px solid #a855f7;">
+                                    <div>
+                                        <strong class="text-white">{{ t.interno }}</strong>
+                                        <small style="display: block; color: #64748b; font-size: 11px;">CI: {{ t.ci }}</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-purple text-medium" style="font-weight: 600;">{{ t.nombre_curso }}</td>
+                            <td style="color: #e2e8f0; font-size: 13px;">
+                                <i class="fa-solid fa-user-tie text-muted" style="margin-right: 4px;"></i> {{ t.instructor }}
+                            </td>
+                            <td style="color: #94a3b8; font-size: 12px;">
+                                <i class="fa-regular fa-clock"></i> {{ t.horario }}
+                            </td>
+                            <td class="text-bold text-white">
+                                {{ t.horas_acumuladas }} Hrs
+                            </td>
+                            <td>
+                                <span class="badge-estado" [ngClass]="{
+                                    'pendiente': t.estado_matricula === 'Pendiente',
+                                    'aceptado': t.estado_matricula === 'Aceptado' || t.estado_matricula === 'Aprobado',
+                                    'finalizado': t.estado_matricula === 'Finalizado'
+                                }">
+                                    {{ t.estado_matricula }}
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr *ngIf="talleresFiltrados.length === 0">
+                            <td colspan="6" class="text-center text-muted" style="padding: 24px;">
+                                No se registran asignaciones académicas que coincidan con los criterios.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>

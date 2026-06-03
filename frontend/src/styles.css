@@ -1,0 +1,27 @@
+/* You can add global styles to this file, and also import other style files */
+/* Estilos Globales del Sistema Penitenciario */
+:root {
+  --bg-principal: #0b0f19;
+  --bg-tarjetas: #111827;
+  --bg-inputs: #1f2937;
+  --texto-blanco: #f3f4f6;
+  --texto-mutado: #9ca3af;
+  --borde-sutil: #374151;
+  --color-verde: #10b981;
+  --color-azul: #3b82f6;
+  --color-amarillo: #f59e0b;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-principal) !important;
+  color: var(--texto-blanco);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Forzar que contenedores no queden blancos */
+#dashboard, .box, .card, table {
+  background-color: var(--bg-tarjetas);
+  color: var(--texto-blanco);
+}

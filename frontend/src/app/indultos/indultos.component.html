@@ -1,0 +1,148 @@
+<div class="workspace-wrapper">
+    
+    <header class="content-header">
+        <div class="header-title">
+            <h1><i class="fa-solid fa-scale-balanced text-green"></i> Trámite de Indultos Humanitarios</h1>
+            <p>Evaluación centralizada de beneficios penitenciarios y conmutación de penas jurídicas.</p>
+        </div>
+    </header>
+
+    <section class="stats-grid">
+        <div class="stat-card total">
+            <div class="stat-icon"><i class="fa-solid fa-folder-open"></i></div>
+            <div class="stat-info">
+                <h3>Total Trámites</h3>
+                <p class="stat-number">{{ stats.total }}</p>
+            </div>
+        </div>
+        <div class="stat-card pendiente">
+            <div class="stat-icon"><i class="fa-solid fa-scale-unbalanced"></i></div>
+            <div class="stat-info">
+                <h3>En Evaluación</h3>
+                <p class="stat-number">{{ stats.pendientes }}</p>
+            </div>
+        </div>
+        <div class="stat-card aprobado">
+            <div class="stat-icon"><i class="fa-solid fa-certificate"></i></div>
+            <div class="stat-info">
+                <h3>Indultos Otorgados</h3>
+                <p class="stat-number">{{ stats.aprobados }}</p>
+            </div>
+        </div>
+        <div class="stat-card rechazado">
+            <div class="stat-icon"><i class="fa-solid fa-gavel"></i></div>
+            <div class="stat-info">
+                <h3>Casos Denegados</h3>
+                <p class="stat-number">{{ stats.rechazados }}</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="workspace-grid">
+        
+        <div class="content-card">
+            <div class="card-header text-green">
+                <i class="fa-solid fa-file-signature"></i>
+                <h2>Apertura de Expediente Legal</h2>
+            </div>
+            
+            <form (ngSubmit)="guardar()" class="pro-form">
+                <div class="form-group">
+                    <label for="id_reo">Interno Postulante</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-user-shield input-icon"></i>
+                        <select name="id_reo" id="id_reo" [(ngModel)]="indultoForm.id_reo" required>
+                            <option value="" disabled selected>Seleccione un recluso del sistema...</option>
+                            <option *ngFor="let r of internos" [value]="r.id">
+                                {{ r.nombre }} {{ r.apellido }} (CI: {{ r.ci }}) — {{ r.delito }}
+                            </option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="motivo">Motivación Jurídica y Sustento Médico/Social</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-scroll input-icon textarea-icon"></i>
+                        <textarea name="motivo" id="motivo" [(ngModel)]="indultoForm.motivo" rows="5" placeholder="Redacte minuciosamente los argumentos clínicos o de conducta para el beneficio..." required></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i class="fa-solid fa-paper-plane"></i> Elevar Solicitud a Comisión
+                </button>
+            </form>
+        </div>
+
+        <div class="content-card">
+            <div class="card-header text-green" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fa-solid fa-database"></i>
+                    <h2>Base de Datos de Solicitudes</h2>
+                </div>
+                <input type="text" class="search-bar-indultos" placeholder="🔍 Buscar por interno, CI o delito..." [(ngModel)]="filtroTexto">
+            </div>
+            
+            <div class="table-responsive">
+                <table class="pro-table">
+                    <thead>
+                        <tr>
+                            <th>Exp.</th>
+                            <th>Interno</th>
+                            <th>CI</th>
+                            <th>Delito Imputado</th>
+                            <th>Argumento</th>
+                            <th>Dictamen Oficial</th>
+                            <th>Acciones de Comisión</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let i of indultosFiltrados">
+                            <td class="text-bold text-blue">#{{ i.id_indulto }}</td>
+                            <td>
+                                <strong class="text-white">{{ i.interno }}</strong>
+                                <small style="display: block; color: #64748b; font-size: 11px;">Registrado: {{ i.fecha_solicitud }}</small>
+                            </td>
+                            <td><span class="badge-ci">{{ i.ci }}</span></td>
+                            <td class="text-delito" style="color: #cbd5e1;">{{ i.delito }}</td>
+                            <td>
+                                <div class="text-truncate" style="max-width: 150px; color: #94a3b8;" [title]="i.motivo">
+                                    {{ i.motivo }}
+                                </div>
+                            </td>
+                            <td>
+                                <span class="status-badge" [ngClass]="i.estado">
+                                    <span class="status-dot"></span>
+                                    {{ i.estado.toUpperCase().replace('_', ' ') }}
+                                </span>
+                                <small style="display: block; font-size: 11px; color:#64748b; margin-top: 4px; max-width: 120px;" class="text-truncate" [title]="i.resolucion">
+                                    Res: {{ i.resolucion }}
+                                </small>
+                            </td>
+                            <td>
+                                <div style="display: flex; gap: 5px;">
+                                    <button *ngIf="i.estado !== 'aprobado'" class="btn-action-status check" title="Aprobar Indulto" (click)="cambiarEstado(i.id_indulto, 'aprobado')">
+                                        <i class="fa-solid fa-check"></i>
+                                    </button>
+                                    <button *ngIf="i.estado !== 'rechazado'" class="btn-action-status xmark" title="Denegar Indulto" (click)="cambiarEstado(i.id_indulto, 'rechazado')">
+                                        <i class="fa-solid fa-xmark"></i>
+                                    </button>
+                                    <button *ngIf="i.estado === 'pendiente'" class="btn-action-status review" title="Poner En Revisión" (click)="cambiarEstado(i.id_indulto, 'en_revision')">
+                                        <i class="fa-solid fa-eye"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr *ngIf="indultosFiltrados.length === 0">
+                            <td colspan="7" class="text-center text-muted" style="padding: 24px;">
+                                No se registran expedientes que coincidan con la búsqueda.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>

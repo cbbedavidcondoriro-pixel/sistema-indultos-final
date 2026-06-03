@@ -1,0 +1,533 @@
+.workspace-wrapper {
+    --bg-card: #151d30;
+    --bg-input: #0f172a;
+    --border-color: #243253;
+    --text-primary: #ffffff;
+    --text-muted: #64748b;
+    --color-green: #10b981;
+    --color-blue: #38bdf8;
+    --color-red: #ef4444;
+    --color-orange: #f59e0b;
+    --color-purple: #a855f7;
+    
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.icon-header-green { color: var(--color-green); }
+
+.header-title h1 {
+    font-size: 1.8rem;
+    margin-bottom: 4px;
+    color: var(--text-primary);
+}
+
+.header-title p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.btn-print {
+    background-color: var(--color-green);
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s;
+}
+
+.btn-print:hover { background-color: #059669; }
+
+/* PANEL DE BÚSQUEDA */
+.search-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+}
+
+.search-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    width: 100%;
+}
+
+.select-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.select-group label {
+    color: #94a3b8;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.select-group select {
+    width: 100%;
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    padding: 11px;
+    color: #fff;
+    border-radius: 8px;
+    outline: none;
+    font-size: 0.95rem;
+}
+
+.btn-query, .btn-back {
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    font-size: 0.9rem;
+}
+
+.btn-query {
+    background-color: var(--color-blue);
+    color: #0f172a;
+}
+
+.btn-back {
+    background-color: var(--border-color);
+    color: #fff;
+}
+
+/* ÁREA DEL EXPEDIENTE */
+.profile-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 32px;
+    border-radius: 14px;
+    color: #fff;
+}
+
+.print-header {
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 20px;
+}
+
+.print-header h2 {
+    margin: 0;
+    color: var(--color-blue);
+    font-size: 1.6rem;
+    text-transform: uppercase;
+}
+
+.print-header p {
+    color: var(--text-muted);
+    margin: 5px 0 0 0;
+}
+
+.profile-badge-grid {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+    background: var(--bg-input);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.avatar-box img {
+    width: 120px;
+    height: 140px;
+    border-radius: 6px;
+    object-fit: cover;
+    border: 2px solid var(--border-color);
+}
+
+.meta-data-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px 30px;
+    font-size: 0.95rem;
+    align-content: center;
+}
+
+.meta-data-fields p { margin: 0; }
+
+/* SECCIONES HISTÓRICAS EN REJILLA */
+.history-sub-grids {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+@media (max-width: 992px) {
+    .history-sub-grids { grid-template-columns: 1fr; }
+}
+
+.block-history {
+    background: var(--bg-input);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.block-history h3 {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 8px;
+    margin-top: 0;
+    font-size: 1.1rem;
+}
+
+.list-data {
+    padding-left: 20px;
+    font-size: 0.85rem;
+    color: #cbd5e1;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+.list-none { list-style: none; margin-left: -20px; }
+
+/* ASIGNACIÓN DE COLORES CLAVE */
+.title-red { color: var(--color-red); }
+.title-blue { color: var(--color-blue); }
+.title-purple { color: var(--color-purple); }
+.title-green { color: var(--color-green); }
+
+.text-white { color: #fff; }
+.text-blue { color: var(--color-blue); }
+.text-orange { color: var(--color-orange); }
+.text-red { color: var(--color-red); }
+.text-green { color: var(--color-green); }
+.text-bold { font-weight: bold; }
+.text-muted { color: var(--text-muted); }
+
+/* VISTA GENERAL: MÚLTIPLES TARJETAS METRICAS */
+.metrics-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+@media (max-width: 768px) {
+    .metrics-row { grid-template-columns: 1fr; }
+}
+
+.metric-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.metric-card h4 {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+.metric-card p {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin: 5px 0 0 0;
+}
+
+.num-white { color: #fff; }
+.num-red { color: var(--color-red); }
+.num-blue { color: var(--color-blue); }
+
+.table-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 24px;
+    border-radius: 14px;
+}
+
+.table-card-title {
+    font-size: 1.1rem;
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: var(--color-green);
+}
+
+.table-responsive { width: 100%; overflow-x: auto; }
+
+.pro-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.pro-table th {
+    padding: 12px;
+    border-bottom: 2px solid var(--border-color);
+    color: var(--color-green);
+    font-size: 0.85rem;
+}
+
+.pro-table td {
+    padding: 12px;
+    border-bottom: 1px solid rgba(36, 50, 83, 0.5);
+    font-size: 0.9rem;
+    color: #cbd5e1;
+}
+
+/* ==========================================================================
+   CSS DIRECTO PARA LA EMISIÓN DE PDF E IMPRESIÓN LIMPIA DE HOJAS DE VIDA
+   ========================================================================== */
+@media print {
+    :host {
+        background: #ffffff !important;
+        color: #000000 !important;
+    }
+    
+    body, .workspace-wrapper {
+        background: #ffffff !important;
+        color: #000000 !important;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .print-area {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: none !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .profile-container, 
+    .profile-badge-grid, 
+    .block-history, 
+    .metric-card, 
+    .table-card {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #000000 !important;
+        box-shadow: none !important;
+    }
+
+    .print-header h2 {
+        color: #000000 !important;
+    }
+
+    .text-white, .text-blue, .text-orange, .text-red, .text-green, 
+    .num-white, .num-red, .num-blue, .title-red, .title-blue, 
+    .title-purple, .title-green {
+        color: #000000 !important;
+    }
+
+    .pro-table th {
+        color: #000000 !important;
+        border-bottom: 2px solid #000000 !important;
+    }
+
+    .pro-table td {
+        color: #000000 !important;
+        border-bottom: 1px solid #e2e8f0 !important;
+    }
+}
+
+
+
+/* Layout del Buscador */
+.search-card-auditoria {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 25px;
+}
+.search-flex-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 15px;
+}
+.select-box-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.select-box-wrapper label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #38bdf8;
+}
+.select-box-wrapper select {
+    background: #0f172a;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    padding: 11px;
+    color: #f1f5f9;
+    font-size: 14px;
+    outline: none;
+}
+
+/* Acciones y Botonera */
+.btn-view-global {
+    background: #475569;
+    color: white;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.btn-print-system {
+    background: #10b981;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Panel de Módulos (6 Tarjetas) */
+.metrics-dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+@media (max-width: 900px) {
+    .metrics-dashboard-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.m-card {
+    background: #1e293b;
+    border-left: 4px solid #64748b;
+    padding: 16px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.card-icon-flex { font-size: 24px; color: #94a3b8; }
+.m-title { margin: 0; font-size: 11px; color: #94a3b8; text-transform: uppercase; font-weight: bold; }
+.card-num-data h3 { margin: 2px 0 0 0; font-size: 20px; color: white; }
+.card-num-data h3 span { font-size: 11px; color: #64748b; font-weight: normal; }
+
+.card-border-active { border-left-color: #3b82f6; }
+.card-border-danger { border-left-color: #ef4444; }
+.card-border-medical { border-left-color: #06b6d4; }
+.card-border-visitas { border-left-color: #10b981; }
+.card-border-talleres { border-left-color: #a855f7; }
+.card-border-tramites { border-left-color: #f59e0b; }
+
+/* Buscador de Tabla */
+.table-header-flex-search {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 12px;
+}
+.search-input-wrapper-global { position: relative; width: 340px; }
+.search-input-wrapper-global i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #64748b; }
+.search-input-wrapper-global input {
+    width: 100%; background: #0f172a; border: 1px solid #334155; border-radius: 8px;
+    padding: 9px 12px 9px 36px; color: #f8fafc; outline: none; font-size: 13px;
+}
+
+/* Expediente y Hoja Estilo Oficial */
+.hoja-oficial-header {
+    border-bottom: 2px dashed #475569;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+.escudo-ficticio h2 { font-size: 15px; margin: 0; color: white; }
+.escudo-ficticio h3 { font-size: 12px; margin: 3px 0; color: #94a3b8; }
+.sub-fecha { font-size: 11px; color: #64748b; margin: 0; }
+.badge-documento {
+    background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid #10b981;
+    padding: 4px 10px; font-size: 11px; font-weight: bold; border-radius: 4px;
+}
+
+/* Ficha del Recluso */
+.expediente-filiacion-grid {
+    display: flex; gap: 20px; background: #1e293b; padding: 20px; border-radius: 10px; margin-bottom: 25px;
+    border: 1px solid #334155;
+}
+.expediente-foto-box { width: 130px; height: 160px; border-radius: 6px; overflow: hidden; background: #0f172a; }
+.img-reo-reporte { width: 100%; height: 100%; object-fit: cover; }
+.titulo-nombre-reo { margin: 0 0 12px 0; font-size: 22px; color: white; border-bottom: 1px solid #334155; padding-bottom: 6px; }
+.sub-datos-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.sub-datos-grid p { margin: 0; font-size: 13px; color: #94a3b8; }
+.sub-datos-grid p strong { color: #e2e8f0; }
+
+/* Bloques del informe */
+.bloque-expediente { background: #0f172a; padding: 15px; border-radius: 6px; margin-bottom: 15px; }
+.bloque-expediente h3 { margin: 0 0 10px 0; font-size: 14px; color: #f3f4f6; }
+.tabla-expediente-mini { width: 100%; border-collapse: collapse; font-size: 12px; }
+.tabla-expediente-mini th { background: #1e293b; color: #94a3b8; padding: 6px; text-align: left; }
+.tabla-expediente-mini td { padding: 7px 6px; border-bottom: 1px solid #1e293b; color: #e2e8f0; }
+
+/* Avatares pequeños */
+.mini-avatar-table-reporte { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+.badge-pabellon-rep { background: #334155; padding: 2px 6px; border-radius: 4px; font-size: 11px; }
+.seccion-firmas-print { display: none; }
+
+/* Alertas de vacios */
+.alerta-vacia-check, .alerta-vacia-info, .alerta-vacia-error { padding: 8px; font-size: 12px; border-radius: 4px; }
+.alerta-vacia-check { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+.alerta-vacia-info { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
+.alerta-vacia-error { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
+
+/* ========================================== */
+/* REGLAS OFICIALES DE IMPRESIÓN (MEDIOS PDF) */
+/* ========================================== */
+@media print {
+    body, .workspace-wrapper { background: white !important; color: black !important; padding: 0 !important; }
+    .no-print { display: none !important; }
+    .print-container-expediente { background: white !important; padding: 0 !important; }
+    .hoja-oficial-header .escudo-ficticio h2 { color: black !important; }
+    .hoja-oficial-header .escudo-ficticio h3, .sub-fecha { color: #333 !important; }
+    .expediente-filiacion-grid { background: #f8fafc !important; border: 1px solid #cbd5e1 !important; }
+    .titulo-nombre-reo { color: black !important; border-bottom: 1px solid #cbd5e1 !important; }
+    .sub-datos-grid p { color: #334155 !important; }
+    .sub-datos-grid p strong { color: black !important; }
+    .bloque-expediente { background: white !important; border: 1px solid #cbd5e1 !important; border-top: 3px solid black !important; page-break-inside: avoid; }
+    .bloque-expediente h3 { color: black !important; }
+    .tabla-expediente-mini th { background: #f1f5f9 !important; color: black !important; border-bottom: 1px solid black !important; }
+    .tabla-expediente-mini td { color: #334155 !important; border-bottom: 1px solid #e2e8f0 !important; }
+    
+    .text-white, .text-blue, .text-orange, .text-green, .text-purple, .text-red { color: black !important; font-weight: bold !important; }
+    .seccion-firmas-print { display: flex !important; justify-content: space-between; margin-top: 50px; page-break-inside: avoid; }
+    .firma-box { width: 40%; text-align: center; }
+    .firma-box hr { border: 0; border-top: 1px solid black; margin-bottom: 5px; }
+    .firma-box p { font-size: 11px; color: black; margin: 0; }
+}

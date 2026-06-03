@@ -1,0 +1,52 @@
+<div class="login-page">
+  <div class="login-card">
+    <div class="brand">
+      <div class="shield-icon">
+        <i class="fa-solid fa-building-shield"></i>
+      </div>
+      <h2>INDULTO SYS</h2>
+      <p>Gestión Penitenciaria Inteligente</p>
+    </div>
+
+    <form (ngSubmit)="enviarFormulario()" #loginForm="ngForm" class="login-form">
+      
+      <div class="error-banner" *ngIf="mensajeError">
+        <i class="fa-solid fa-circle-exclamation"></i> {{ mensajeError }}
+      </div>
+
+      <div class="input-group">
+        <label for="username">Nombre de Usuario</label>
+        <div class="input-wrapper">
+          <i class="fa-solid fa-user input-icon"></i>
+          <input 
+            type="text" 
+            id="username" 
+            name="username" 
+            [(ngModel)]="username" 
+            placeholder="Ej. admin" 
+            required
+            autocomplete="off">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="password">Contraseña de Acceso</label>
+        <div class="input-wrapper">
+          <i class="fa-solid fa-lock input-icon"></i>
+          <input 
+            type="password" 
+            id="password" 
+            name="password" 
+            [(ngModel)]="password" 
+            placeholder="••••••••" 
+            required>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn" [disabled]="cargando">
+        <span *ngIf="!cargando"><i class="fa-solid fa-right-to-bracket"></i> Ingresar al Sistema</span>
+        <span *ngIf="cargando"><i class="fa-solid fa-spinner fa-spin"></i> Validando credenciales...</span>
+      </button>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,287 @@
+<div class="workspace-wrapper">
+    
+    <header class="content-header no-print">
+        <div class="header-title">
+            <h1><i class="fa-solid fa-print icon-header-green"></i> Central de Inteligencia & Reportes Oficiales</h1>
+            <p>Auditoría integral de la población penal, emisión de hojas de vida e impresión de expedientes legales.</p>
+        </div>
+        <button (click)="ejecutarImpresion()" class="btn-print-system">
+            <i class="fa-solid fa-file-pdf"></i> Imprimir Documento Oficial
+        </button>
+    </header>
+
+    <div class="content-card no-print search-card-auditoria">
+        <div class="search-flex-container">
+            <div class="select-box-wrapper">
+                <label for="id_reo_select"><i class="fa-solid fa-user-check"></i> Seleccionar Interno para Expediente Único</label>
+                <select name="id_reo" id="id_reo_select" [(ngModel)]="idReoSeleccionado" (change)="consultarHistorial()">
+                    <option value="" selected>--- MOSTRAR PADRÓN GENERAL Y MÉTRICAS DE HOY ---</option>
+                    <option *ngFor="let r of reos" [value]="r.id">
+                        {{ r.apellido }}, {{ r.nombre }} (CI: {{ r.ci }})
+                    </option>
+                </select>
+            </div>
+            
+            <div class="actions-buttons-group" *ngIf="reo">
+                <button type="button" (click)="verReporteGeneral()" class="btn-view-global">
+                    <i class="fa-solid fa-table-list"></i> Volver a Vista General
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div *ngIf="reo" class="print-container-expediente">
+        
+        <div class="hoja-oficial-header">
+            <div class="escudo-ficticio">
+                <h2>RÉGIMEN PENITENCIARIO</h2>
+                <h3>SISTEMA DE GESTIÓN CENTRALIZADO - INDULTO SYS</h3>
+                <p class="sub-fecha">Documento de carácter confidencial generado para auditoría interna</p>
+            </div>
+            <span class="badge-documento">HOJA DE VIDA INTRANAL</span>
+        </div>
+
+        <div class="expediente-filiacion-grid">
+            <div class="expediente-foto-box">
+                <img [src]="reo.foto ? 'http://localhost:5000/static/uploads/reos/' + reo.foto : 'http://localhost:5000/static/uploads/reos/default_reo.png'" 
+                     (error)="$any($event.target).src='http://localhost:5000/static/uploads/reos/default_reo.png'"
+                     alt="Fotografía de Registro" class="img-reo-reporte">
+            </div>
+            
+            <div class="expediente-datos-box">
+                <h2 class="titulo-nombre-reo">{{ reo.nombre }} {{ reo.apellido }}</h2>
+                <div class="sub-datos-grid">
+                    <p><strong>Cédula de Identidad (CI):</strong> <span class="text-blue">{{ reo.ci }}</span></p>
+                    <p><strong>Estatus Carcelario:</strong> <span class="badge-vitalicio">{{ reo.estado | uppercase }}</span></p>
+                    <p><strong>Causa o Delito Principal:</strong> <span class="text-orange font-w-600">{{ reo.delito }}</span></p>
+                    <p><strong>Ubicación de Celda:</strong> <span class="text-white">{{ reo.pabellon }}</span></p>
+                    <p><strong>Grado de Peligrosidad:</strong> <span class="text-red font-w-600">{{ reo.nivel_peligrosidad }}</span></p>
+                    <p><strong>Tiempo Total de Condena:</strong> <span class="text-green font-w-600">{{ condenaTexto }}</span></p>
+                    <p><strong>Fecha de Ingreso al Centro:</strong> <span class="text-white">{{ reo.fecha_ingreso }}</span></p>
+                    <p><strong>Permanencia Transcurrida:</strong> <span class="text-purple font-w-600">{{ reo.permanencia_texto }}</span></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hoja-vida-bloques-grid">
+            
+            <div class="bloque-expediente b-incidente">
+                <h3><i class="fa-solid fa-gavel text-red"></i> 1. Historial de Comportamiento e Incidentes</h3>
+                <div class="bloque-contenido">
+                    <table class="tabla-expediente-mini" *ngIf="incidentes && incidentes.length > 0">
+                        <thead>
+                            <tr>
+                                <th>Fecha Ocurrencia</th>
+                                <th>Severidad</th>
+                                <th>Descripción de la Falta</th>
+                                <th>Correctivo Aplicado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let inc of incidentes">
+                                <td>{{ inc.fecha_incidente }}</td>
+                                <td><span class="mini-badge-gravedad">{{ inc.gravedad }}</span></td>
+                                <td>{{ inc.descripcion }}</td>
+                                <td class="text-italic">{{ inc.sancion_aplicada }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div *ngIf="!incidentes || incidentes.length === 0" class="alerta-vacia-check">
+                        <i class="fa-solid fa-circle-check"></i> Conducta ejemplar. No registra infracciones en el sistema penal.
+                    </div>
+                </div>
+            </div>
+
+            <div class="bloque-expediente b-medica">
+                <h3><i class="fa-solid fa-heart-pulse text-blue"></i> 2. Ficha Médica y Sanidad</h3>
+                <div class="bloque-contenido">
+                    <table class="tabla-expediente-mini" *ngIf="medicos && medicos.length > 0">
+                        <thead>
+                            <tr>
+                                <th>Fecha Atención</th>
+                                <th>Diagnóstico Clínico</th>
+                                <th>Estatus Médico</th>
+                                <th>Tratamiento Prescrito</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let med of medicos">
+                                <td>{{ med.fecha_consulta }}</td>
+                                <td class="text-bold text-white">{{ med.diagnostico }}</td>
+                                <td>{{ med.cronico ? 'Crónico' : 'General' }}</td>
+                                <td>{{ med.treatment }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div *ngIf="!medicos || medicos.length === 0" class="alerta-vacia-info">
+                        <i class="fa-solid fa-circle-info"></i> Sin ingresos recientes al área clínica o farmacéutica.
+                    </div>
+                </div>
+            </div>
+
+            <div class="bloque-expediente b-taller">
+                <h3><i class="fa-solid fa-hammer text-purple"></i> 3. Programas de Educación y Talleres Ocupacionales</h3>
+                <div class="bloque-contenido">
+                    <table class="tabla-expediente-mini" *ngIf="talleres && talleres.length > 0">
+                        <thead>
+                            <tr>
+                                <th>Curso / Actividad Laboral</th>
+                                <th>Carga Horaria</th>
+                                <th>Calificación Instructor</th>
+                                <th>Estatus Académico</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let tal of talleres">
+                                <td class="text-purple text-bold">{{ tal.nombre_curso }}</td>
+                                <td><strong>{{ tal.horas_acumuladas }} Horas</strong></td>
+                                <td>{{ tal.calificacion_instructor }}</td>
+                                <td>{{ tal.estado_matricula }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div *ngIf="!talleres || talleres.length === 0" class="alerta-vacia-error">
+                        <i class="fa-solid fa-circle-exclamation"></i> El interno no se ha matriculado en ningún taller de reinserción social.
+                    </div>
+                </div>
+            </div>
+
+            <div class="bloque-expediente b-visitas">
+                <h3><i class="fa-solid fa-users text-green"></i> 4. Control de Visitas de Familiares y Abogados</h3>
+                <div class="bloque-contenido">
+                    <table class="tabla-expediente-mini" *ngIf="visitas && visitas.length > 0">
+                        <thead>
+                            <tr>
+                                <th>Fecha Ingreso</th>
+                                <th>Nombre Completo del Ciudadano</th>
+                                <th>Lazo o Parentesco</th>
+                                <th>Estadía Concedida</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let vis of visitas">
+                                <td>{{ vis.fecha }}</td>
+                                <td class="text-white">{{ vis.nombre_visitante }}</td>
+                                <td class="text-blue text-bold">{{ vis.parentesco }}</td>
+                                <td>{{ vis.horas_permitidas }} Horas</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div *ngIf="!visitas || visitas.length === 0" class="alerta-vacia-info">
+                        <i class="fa-solid fa-circle-user"></i> El interno no ha registrado ingresos de familiares este mes.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="seccion-firmas-print">
+            <div class="firma-box">
+                <hr>
+                <p>Responsable de Seguridad Interna</p>
+            </div>
+            <div class="firma-box">
+                <hr>
+                <p>Sello y Firma - Dirección General del Penal</p>
+            </div>
+        </div>
+    </div>
+
+    <div *ngIf="!reo" class="print-container-general">
+        
+        <div class="metrics-dashboard-grid">
+            <div class="m-card card-border-active">
+                <div class="card-icon-flex"><i class="fa-solid fa-user-shield"></i></div>
+                <div class="card-num-data">
+                    <p class="m-title">Población Penal Activa</p>
+                    <h3>{{ totalActivos }} <span>Reos</span></h3>
+                </div>
+            </div>
+            <div class="m-card card-border-danger">
+                <div class="card-icon-flex"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                <div class="card-num-data">
+                    <p class="m-title">Alertas Muy Graves</p>
+                    <h3 class="text-red">{{ faltasCriticas }} <span>Casos</span></h3>
+                </div>
+            </div>
+            <div class="m-card card-border-medical">
+                <div class="card-icon-flex"><i class="fa-solid fa-notes-medical"></i></div>
+                <div class="card-num-data">
+                    <p class="m-title">Pacientes Crónicos</p>
+                    <h3 class="text-blue">{{ pacientesCronicos }} <span>Internos</span></h3>
+                </div>
+            </div>
+            <div class="m-card card-border-visitas">
+                <div class="card-icon-flex"><i class="fa-solid fa-users"></i></div>
+                <div class="card-num-data">
+                    <p class="m-title">Visitas Registradas</p>
+                    <h3 style="color: #10b981;">{{ visitasMes }} <span>Accesos</span></h3>
+                </div>
+            </div>
+            <div class="m-card card-border-talleres">
+                <div class="card-icon-flex"><i class="fa-solid fa-graduation-cap"></i></div>
+                <div class="card-num-data">
+                    <p class="m-title">Talleres Activos</p>
+                    <h3 style="color: #a855f7;">{{ talleresActivos }} <span>Alumnos</span></h3>
+                </div>
+            </div>
+            <div class="m-card card-border-tramites">
+                <div class="card-icon-flex"><i class="fa-solid fa-scale-balanced"></i></div>
+                <div class="card-num-data">
+                    <p class="m-title">Trámites Judiciales</p>
+                    <h3 style="color: #f59e0b;">{{ tramitesTotales }} <span>Hojas</span></h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-card table-card-auditoria">
+            <div class="table-header-flex-search no-print">
+                <h2 class="table-card-title"><i class="fa-solid fa-database"></i> Padrón Oficial General de Reclusos</h2>
+                <div class="search-input-wrapper-global">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" [(ngModel)]="filtroTexto" placeholder="Buscar por Nombre, Cédula (CI), Delito o Pabellón...">
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="pro-table">
+                    <thead>
+                        <tr>
+                            <th>Foto</th>
+                            <th>ID</th>
+                            <th>Nombre del Interno</th>
+                            <th>Cédula (CI)</th>
+                            <th>Delito / Causa Imputada</th>
+                            <th>Pabellón</th>
+                            <th>Peligrosidad</th>
+                            <th>Ingreso</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let p of tableFilter">
+                            <td>
+                                <img [src]="p.foto ? 'http://localhost:5000/static/uploads/reos/' + p.foto : 'http://localhost:5000/static/uploads/reos/default_reo.png'" 
+                                     (error)="$any($event.target).src='http://localhost:5000/static/uploads/reos/default_reo.png'"
+                                     class="mini-avatar-table-reporte" alt="Foto">
+                            </td>
+                            <td class="text-bold text-muted">#{{ p.id }}</td>
+                            <td class="text-bold text-white">{{ p.nombre }} {{ p.apellido }}</td>
+                            <td class="text-blue font-w-600">{{ p.ci }}</td>
+                            <td class="text-orange">{{ p.delito }}</td>
+                            <td><span class="badge-pabellon-rep">{{ p.pabellon }}</span></td>
+                            <td><span class="badge-danger-level">{{ p.nivel_peligrosidad }}</span></td>
+                            <td class="text-date-muted">{{ p.fecha_ingreso }}</td>
+                        </tr>
+                        <tr *ngIf="tableFilter.length === 0">
+                            <td colspan="8" class="text-center text-muted" style="padding: 30px;">
+                                <i class="fa-solid fa-folder-open" style="font-size: 22px; display: block; margin-bottom: 5px;"></i>
+                                Ningún interno coincide con los filtros de búsqueda.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>

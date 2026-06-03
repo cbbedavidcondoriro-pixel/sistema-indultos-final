@@ -1,0 +1,341 @@
+/* Variables contextuales encapsuladas */
+.workspace-wrapper {
+    --bg-card: #151d30;
+    --bg-input: #1b263e;
+    --border-color: #243253;
+    --text-primary: #ffffff;
+    --text-muted: #64748b;
+    --text-green: #22c55e;
+    --text-blue: #38bdf8;
+    
+    --color-pendiente: #f59e0b;
+    --color-aprobado: #10b981;
+    --color-rechazado: #ef4444;
+
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.content-header {
+    margin-bottom: 32px;
+}
+
+.header-title h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+    color: var(--text-primary);
+}
+
+.header-title p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* DASHBOARD STATS (KPIs) */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 32px;
+}
+
+.stat-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-icon {
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 12px;
+}
+
+.stat-info h3 {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0;
+}
+
+.stat-number {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin: 5px 0 0 0;
+    color: var(--text-primary);
+}
+
+.stat-card.total .stat-icon { background: rgba(56, 189, 248, 0.1); color: var(--text-blue); }
+.stat-card.pendiente .stat-icon { background: rgba(245, 158, 11, 0.1); color: var(--color-pendiente); }
+.stat-card.aprobado .stat-icon { background: rgba(16, 185, 129, 0.1); color: var(--color-aprobado); }
+.stat-card.rechazado .stat-icon { background: rgba(239, 68, 104, 0.1); color: var(--color-rechazado); }
+
+/* ÁREA DE TRABAJO */
+.workspace-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 24px;
+    align-items: start;
+}
+
+@media (max-width: 1200px) {
+    .workspace-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.content-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    height: fit-content;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(24, 37, 66, 0.6);
+}
+
+.card-header h2 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.text-green { color: var(--color-aprobado); }
+
+/* FORMULARIO */
+.pro-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #94a3b8;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 14px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    pointer-events: none;
+}
+
+.textarea-icon {
+    top: 14px;
+}
+
+.pro-form select, 
+.pro-form textarea {
+    width: 100%;
+    background-color: #0f172a;
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 12px 14px 12px 42px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.pro-form select:focus, 
+.pro-form textarea:focus {
+    border-color: var(--color-aprobado);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+}
+
+.pro-form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.btn-submit {
+    background-color: var(--color-aprobado);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: transform 0.2s, background-color 0.3s;
+    margin-top: 6px;
+    width: 100%;
+}
+
+.btn-submit:hover {
+    background-color: #16a34a;
+    transform: translateY(-1px);
+}
+
+/* TABLA DE DATOS */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.pro-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: left;
+}
+
+.pro-table th {
+    background-color: rgba(27, 38, 62, 0.4);
+    color: var(--color-aprobado);
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 14px 16px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.pro-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(36, 50, 83, 0.5);
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    vertical-align: middle;
+}
+
+.pro-table tr:hover td {
+    background-color: rgba(255, 255, 255, 0.015);
+}
+
+.text-bold { font-weight: 600; }
+.text-white { color: #ffffff; }
+.text-blue { color: var(--text-blue); }
+.text-delito { color: #94a3b8; }
+
+.badge-ci {
+    background: #243253;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+}
+
+.text-truncate {
+    max-width: 150px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* INSIGNIAS DE ESTADO (STATUS BADGES) */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+/* Pendiente (Ámbar) */
+.status-badge.pendiente {
+    background-color: rgba(245, 158, 11, 0.15);
+    color: var(--color-pendiente);
+}
+.status-badge.pendiente .status-dot { background-color: var(--color-pendiente); }
+
+/* Aprobado (Esmeralda) */
+.status-badge.aprobado {
+    background-color: rgba(16, 185, 129, 0.15);
+    color: var(--color-aprobado);
+}
+.status-badge.aprobado .status-dot { background-color: var(--color-aprobado); }
+
+/* Rechazado (Carmesí) */
+.status-badge.rechazado {
+    background-color: rgba(239, 68, 68, 0.15);
+    color: var(--color-rechazado);
+}
+.status-badge.rechazado .status-dot { background-color: var(--color-rechazado); }
+
+.text-center { text-align: center; }
+.text-muted { color: var(--text-muted); }
+
+
+.search-bar-indultos {
+    background: #0f172a;
+    border: 1px solid #334155;
+    color: #f8fafc;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    outline: none;
+    width: 250px;
+    transition: all 0.3s ease;
+}
+.search-bar-indultos:focus {
+    border-color: #10b981;
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.2);
+}
+.btn-action-status {
+    border: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    color: #ffffff;
+    font-size: 12px;
+    transition: background 0.2s ease;
+}
+.btn-action-status.check { background: #10b981; }
+.btn-action-status.check:hover { background: #059669; }
+.btn-action-status.xmark { background: #ef4444; }
+.btn-action-status.xmark:hover { background: #dc2626; }
+.btn-action-status.review { background: #f59e0b; }
+.btn-action-status.review:hover { background: #d97706; }
+
+/* Clases CSS dinámicas para los estados del ENUM */
+.status-badge.pendiente { background: rgba(148, 163, 184, 0.2); color: #94a3b8; }
+.status-badge.en_revision { background: rgba(245, 158, 11, 0.2); color: #f59e0b; }
+.status-badge.aprobado { background: rgba(16, 185, 129, 0.2); color: #10b981; }
+.status-badge.rechazado { background: rgba(239, 68, 68, 0.2); color: #ef4444; }
